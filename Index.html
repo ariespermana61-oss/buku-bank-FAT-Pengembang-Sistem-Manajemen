@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <base target="_top">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buku Bank FAT PT PSM</title>
+  <link rel="icon" href=https://drive.google.com/file/d/1TZpnNd6oLl-I_h147QRuDKrmvVg-6nTt/view?usp=sharing"/>
+  <script src="https://script.google.com/macros/s/AKfycby-kCCb6cPFHZwZ_6uHoH3hcSoQU-IzgExeeyrhNUftTWlQb8EHL2V_yngNlVuUFgQT/exec"></script>
+  <script>
+    tailwind.config={theme:{extend:{colors:{navy:{950:'#07152f',900:'#0b1f45',800:'#0f2f6d',700:'#19478f'}},boxShadow:{panel:'0 16px 44px rgba(15,47,109,.12)',glow:'0 16px 36px rgba(37,99,235,.24)'}}}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}html,body{min-height:100%}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f1f5f9;color:#0f172a}.hide{display:none!important}
+    .login-bg{background:radial-gradient(circle at 10% 12%,rgba(59,130,246,.28),transparent 32%),radial-gradient(circle at 88% 84%,rgba(96,165,250,.18),transparent 28%),linear-gradient(135deg,#07152f,#0b1f45 50%,#17478f)}
+    .nav{display:flex;align-items:center;gap:.78rem;width:100%;padding:.78rem .9rem;border-radius:.82rem;color:#cbd5e1;text-align:left;font-size:.88rem;font-weight:700;transition:.2s}.nav:hover{background:rgba(255,255,255,.10);color:#fff}.nav.active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 10px 22px rgba(37,99,235,.26)}
+    .label{display:block;margin-bottom:.42rem;color:#334155;font-size:.76rem;font-weight:800}.input,.select,.textarea{width:100%;border:1px solid #cbd5e1;border-radius:.78rem;background:#fff;color:#0f172a;padding:.72rem .8rem;outline:0;transition:.2s}.textarea{min-height:92px;resize:vertical}.input:focus,.select:focus,.textarea:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+    .primary,.secondary,.danger,.quiet{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:.78rem;font-weight:800;transition:.2s}.primary{padding:.72rem 1rem;background:linear-gradient(135deg,#0f2f6d,#2563eb);color:#fff;box-shadow:0 10px 20px rgba(37,99,235,.2)}.primary:hover{transform:translateY(-1px);filter:brightness(1.07)}.secondary{padding:.72rem 1rem;border:1px solid #cbd5e1;background:#fff;color:#334155}.secondary:hover{background:#f8fafc}.danger{padding:.45rem .55rem;background:#fee2e2;color:#b91c1c}.danger:hover{background:#fecaca}.quiet{padding:.45rem .55rem;background:#eff6ff;color:#1d4ed8}.quiet:hover{background:#dbeafe}
+    .modal-bg{background:rgba(2,6,23,.62);backdrop-filter:blur(5px)}table{width:100%;border-collapse:collapse}th{padding:.76rem .82rem;background:#eef4ff;color:#163a73;text-align:left;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}td{padding:.82rem;border-top:1px solid #e2e8f0;color:#334155;font-size:.82rem;vertical-align:middle}tr:hover td{background:#f8fbff}.pill{display:inline-flex;align-items:center;border-radius:999px;padding:.24rem .58rem;font-size:.68rem;font-weight:800}
+    .soft-scroll::-webkit-scrollbar{height:8px;width:8px}.soft-scroll::-webkit-scrollbar-thumb{border-radius:99px;background:#cbd5e1}
+    .money-value{display:block;max-width:100%;font-size:clamp(1.28rem,1.7vw,1.95rem);line-height:1.14;letter-spacing:-.035em;overflow-wrap:anywhere;word-break:break-word;font-variant-numeric:tabular-nums}
+    .metric-card{min-width:0;overflow:hidden}.metric-card .metric-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    @media print{body{background:#fff!important}.no-print,#sidebar,#shade,header,#toast,#modal{display:none!important}main{margin-left:0!important}.shadow-panel{box-shadow:none!important}#content{padding:0!important}.excel-report{border:0!important;border-radius:0!important}.excel-report table{min-width:0!important}.excel-report th{background:#2f75d6!important;color:#fff!important}.excel-report tr:hover td{background:#fff!important}}
+    .excel-report table{min-width:1120px}.excel-report th{background:#2f75d6;color:#fff;letter-spacing:0;text-transform:none;font-size:.76rem;text-align:center;white-space:normal}.excel-report td{border:1px solid #dbe3ef;vertical-align:top}.excel-report tr:hover td{background:#f8fbff}
+    @media(max-width:1023px){#sidebar{transform:translateX(-100%)}#sidebar.open{transform:translateX(0)}#shade.open{display:block}}
+  </style>
+</head>
+<body>
+  <!-- LOGIN: elemen ini dirender tanpa menunggu panggilan Apps Script -->
+  <section id="loginScreen" class="login-bg min-h-screen flex items-center justify-center p-5">
+    <div class="w-full max-w-5xl overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_90px_rgba(2,6,23,.45)] lg:grid lg:grid-cols-[1.08fr_.92fr]">
+      <div class="hidden lg:flex flex-col justify-between bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 p-12 text-white">
+        <div>
+          <div class="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3">
+            <div id="loginLogo" class="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-blue-500"><i class="fa-solid fa-building-columns"></i></div>
+            <div><p class="text-xs font-bold uppercase tracking-[.15em] text-blue-100">Corporate Finance</p><p id="loginCompanyName" class="font-extrabold">PT PSM</p></div>
+          </div>
+          <h1 class="mt-12 max-w-md text-4xl font-extrabold leading-tight">Kontrol kas dan transaksi bank dengan lebih tertata.</h1>
+          <p id="loginCompanyAddress" class="mt-5 max-w-lg leading-7 text-slate-300">Buku Bank PT PSM</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-sm leading-6 text-slate-300"><p class="font-bold text-white">Akses aman berbasis user</p><p class="mt-1">Masuk menggunakan email dan password yang dibuat oleh Administrator.</p></div>
+      </div>
+      <div class="p-7 sm:p-10 lg:p-12">
+        <div class="mb-8 flex items-center gap-3 lg:hidden"><div id="loginLogoMobile" class="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-navy-800 text-white"><i class="fa-solid fa-building-columns"></i></div><div><p id="loginCompanyNameMobile" class="font-extrabold text-navy-900">PT PSM</p><p id="loginCompanyAddressMobile" class="text-xs text-slate-500">Buku Bank PT PSM</p></div></div>
+        <p class="text-xs font-extrabold uppercase tracking-[.14em] text-blue-700">Selamat datang</p>
+        <h1 class="mt-2 text-3xl font-extrabold text-slate-900">Masuk ke aplikasi</h1>
+        <p class="mt-2 text-sm leading-6 text-slate-500">Gunakan akun email dan password yang terdaftar.</p>
+        <form id="loginForm" class="mt-8 space-y-5" novalidate>
+          <div><label class="label">Email</label><div class="relative"><i class="fa-regular fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i><input id="email" type="email" class="input pl-10" autocomplete="email" placeholder="nama@perusahaan.com" required></div></div>
+          <div><label class="label">Password</label><div class="relative"><i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i><input id="password" type="password" class="input pl-10 pr-11" autocomplete="current-password" placeholder="Masukkan password" required><button id="eye" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-700" aria-label="Tampilkan password"><i class="fa-regular fa-eye"></i></button></div></div>
+          <div id="loginError" class="hide rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"></div>
+          <button id="loginBtn" type="submit" class="primary w-full py-3"><i class="fa-solid fa-right-to-bracket"></i><span>Masuk ke Buku Bank</span></button>
+        </form>
+        <div class="mt-7 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-6 text-blue-900"><p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i>Login pertama</p><p class="mt-1">Setelah menjalankan <code>SetupDatabase()</code>, gunakan <strong>ADMIN_EMAIL</strong> dan <strong>INITIAL_DEFAULT_PASSWORD</strong> dari <code>Kode.gs</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appScreen" class="hide min-h-screen bg-slate-100">
+    <div id="shade" class="fixed inset-0 z-30 hidden bg-slate-950/50 lg:hidden"></div>
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-[278px] flex-col border-r border-white/10 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 px-4 py-5 text-white transition-transform duration-300 lg:translate-x-0">
+      <div class="flex items-center gap-3 px-2"><div id="sideLogo" class="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-blue-500"><i class="fa-solid fa-building-columns"></i></div><div class="min-w-0"><p id="sideCompanyName" class="truncate text-sm font-extrabold">PT PSM</p><p id="sideCompanyAddress" class="truncate text-xs text-blue-200">Buku Bank PT PSM</p></div></div>
+      <nav class="soft-scroll mt-8 flex-1 space-y-1 overflow-y-auto pr-1">
+        <button class="nav active" data-route="dashboard"><i class="fa-solid fa-chart-pie w-5"></i>Dashboard</button>
+        <button class="nav" data-route="transactions"><i class="fa-solid fa-receipt w-5"></i>Transaksi Buku Bank</button>
+        <button class="nav" data-route="forecast"><i class="fa-solid fa-chart-line w-5"></i>Proyeksi Cash Flow</button>
+        <button class="nav" data-route="reports"><i class="fa-solid fa-file-lines w-5"></i>Laporan</button>
+        <p class="px-3 pt-5 text-[10px] font-extrabold uppercase tracking-[.16em] text-blue-300 admin-only">Pengaturan & Master</p>
+        <button class="nav admin-only" data-route="company"><i class="fa-solid fa-building w-5"></i>Setup Perusahaan</button>
+        <button class="nav admin-only" data-route="categories"><i class="fa-solid fa-tags w-5"></i>Master Kategori</button>
+        <button class="nav admin-only" data-route="projects"><i class="fa-solid fa-diagram-project w-5"></i>Master Project</button>
+        <button class="nav admin-only" data-route="accounts"><i class="fa-solid fa-landmark w-5"></i>Rekening Bank</button>
+        <button class="nav admin-only" data-route="users"><i class="fa-solid fa-users-gear w-5"></i>User & Hak Akses</button>
+      </nav>
+      <div class="mt-4 rounded-2xl border border-white/10 bg-white/5 p-3"><div class="flex items-center gap-3"><span id="avatar" class="grid h-10 w-10 place-items-center rounded-xl bg-blue-500 font-extrabold">U</span><div class="min-w-0"><p id="sideName" class="truncate text-sm font-bold">User</p><p id="sideRole" class="text-xs text-blue-200">USER</p></div></div><button id="logout" class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-3 py-2.5 text-sm font-bold hover:bg-red-500"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</button></div>
+    </aside>
+
+    <main class="min-h-screen lg:ml-[278px]">
+      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 px-4 py-4 backdrop-blur sm:px-7"><div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><button id="menu" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-navy-800 lg:hidden"><i class="fa-solid fa-bars"></i></button><div><p id="subtitle" class="text-xs font-bold uppercase tracking-[.12em] text-blue-700">Buku Bank PT PSM</p><h2 id="title" class="text-xl font-extrabold text-slate-900">Dashboard</h2></div></div><div class="hidden items-center gap-3 sm:flex"><span id="topCompany" class="max-w-[260px] truncate text-xs font-semibold text-slate-500"></span><span id="topName" class="rounded-full bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-800"></span></div></div></header>
+      <div id="content" class="p-4 sm:p-7"></div>
+    </main>
+  </section>
+
+  <div id="modal" class="hide fixed inset-0 z-50 modal-bg p-4"><div class="mx-auto flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"><div class="flex items-center justify-between border-b border-slate-200 px-6 py-4"><div><p id="modalSub" class="text-xs font-bold uppercase tracking-[.12em] text-blue-700">Form</p><h3 id="modalTitle" class="mt-1 text-lg font-extrabold text-slate-900">Form</h3></div><button id="closeModal" class="grid h-9 w-9 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-red-600"><i class="fa-solid fa-xmark"></i></button></div><div id="modalBody" class="soft-scroll overflow-y-auto p-6"></div></div></div>
+  <div id="toast" class="hide fixed bottom-5 right-5 z-[80] max-w-sm rounded-xl px-4 py-3 text-sm font-bold text-white shadow-xl"></div>
+
+<script>
+const S={token:'',data:null,route:'dashboard',publicCompany:null,horizon:90,report:null,kpiLoading:false};
+const $=id=>document.getElementById(id);
+const list=v=>Array.isArray(v)?v:[];
+const object=v=>v&&typeof v==='object'?v:{};
+
+document.addEventListener('DOMContentLoaded',()=>{
+  $('loginForm').addEventListener('submit',login);
+  $('eye').addEventListener('click',togglePassword);
+  $('logout').addEventListener('click',logout);
+  $('menu').addEventListener('click',toggleMenu);
+  $('shade').addEventListener('click',closeMenu);
+  $('closeModal').addEventListener('click',closeModal);
+  document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.route);closeMenu()}));
+  loadPublicCompany();
+  const token=localStorage.getItem('bbpsm_token');
+  if(token){S.token=token;loadApp().then(ok=>{if(!ok){localStorage.removeItem('bbpsm_token');S.token='';showLogin();}}).catch(()=>{localStorage.removeItem('bbpsm_token');S.token='';showLogin();});}
+});
+
+function call(name,...args){
+  return new Promise((resolve,reject)=>{
+    if(!(window.google&&google.script&&google.script.run)){reject(new Error('Google Apps Script belum tersedia. Buka URL Web App yang berakhiran /exec.'));return;}
+    const good=r=>{if(!r||typeof r.success!=='boolean'){reject(new Error('Respons server tidak valid.'));return;}if(!r.success){reject(new Error(r.message||'Permintaan gagal.'));return;}resolve(r.data);};
+    const bad=e=>reject(new Error(e&&e.message?e.message:String(e||'Koneksi server gagal.')));
+    const run=google.script.run.withSuccessHandler(good).withFailureHandler(bad);
+    const map={
+      getPublicCompanyProfile:()=>run.getPublicCompanyProfile(),
+      login:()=>run.login(args[0],args[1]),logout:()=>run.logout(args[0]),getAppData:()=>run.getAppData(args[0]),getDashboardKPI:()=>run.getDashboardKPI(args[0],args[1]),getCashFlowProjection:()=>run.getCashFlowProjection(args[0],args[1]),getReportData:()=>run.getReportData(args[0],args[1]),downloadExpenseReportExcel:()=>run.downloadExpenseReportExcel(args[0],args[1]),
+      saveCompanyProfile:()=>run.saveCompanyProfile(args[0],args[1]),uploadCompanyLogo:()=>run.uploadCompanyLogo(args[0],args[1]),
+      saveUser:()=>run.saveUser(args[0],args[1]),deleteUser:()=>run.deleteUser(args[0],args[1]),
+      saveBankAccount:()=>run.saveBankAccount(args[0],args[1]),deleteBankAccount:()=>run.deleteBankAccount(args[0],args[1]),
+      saveCategory:()=>run.saveCategory(args[0],args[1]),deleteCategory:()=>run.deleteCategory(args[0],args[1]),
+      saveProject:()=>run.saveProject(args[0],args[1]),deleteProject:()=>run.deleteProject(args[0],args[1]),
+      saveTransaction:()=>run.saveTransaction(args[0],args[1]),deleteTransaction:()=>run.deleteTransaction(args[0],args[1]),
+      saveForecast:()=>run.saveForecast(args[0],args[1]),deleteForecast:()=>run.deleteForecast(args[0],args[1])
+    };
+    if(!map[name]){reject(new Error('Fungsi server tidak tersedia: '+name));return;}map[name]();
+  });
+}
+
+/* ---------- LOGIN & BRAND ---------- */
+async function loadPublicCompany(){
+  try{S.publicCompany=object(await call('getPublicCompanyProfile'));paintBrand(S.publicCompany);}catch(e){paintBrand({CompanyName:'PT PSM',Address:'Buku Bank PT PSM',LogoUrl:''});}
+}
+async function login(e){
+  e.preventDefault();loginError('');
+  const email=$('email').value.trim(),password=$('password').value;
+  if(!email||!password){loginError('Email dan password wajib diisi.');return;}
+  busy($('loginBtn'),true,'Memverifikasi...');
+  try{
+    const result=object(await call('login',email,password));
+    if(!result.token)throw new Error('Token sesi tidak diterima.');
+    S.token=result.token;localStorage.setItem('bbpsm_token',S.token);$('password').value='';
+    const loaded=await loadApp();
+    if(loaded)toast('Login berhasil. Selamat datang.','ok');
+  }catch(e){showLogin();loginError(message(e));}finally{busy($('loginBtn'),false);}
+}
+async function logout(){
+  const token=S.token;localStorage.removeItem('bbpsm_token');S.token='';S.data=null;S.route='dashboard';showLogin();closeMenu();
+  try{if(token)await call('logout',token);}catch(e){}
+}
+async function loadApp(){
+  if(!S.token)throw new Error('Sesi login tidak tersedia.');
+
+  // Data dimuat lebih dahulu. Halaman login belum disembunyikan pada tahap ini.
+  // Dengan begitu, kesalahan backend tidak pernah menghasilkan layar putih kosong.
+  try{
+    S.data=sanitizeData(await call('getAppData',S.token));
+    S.publicCompany=S.data.company;
+  }catch(e){
+    showLogin();
+    loginError(message(e));
+    return false;
+  }
+
+  try{
+    prepareAppFrame();
+    render();
+    showApp();
+    return true;
+  }catch(e){
+    // Dashboard tetap terlihat dan menunjukkan diagnosa, bukan blank.
+    showApp();
+    renderFatal(message(e));
+    return false;
+  }
+}
+function sanitizeData(x){
+  x=object(x);
+  return{user:object(x.user),company:object(x.company),accounts:list(x.accounts),categories:list(x.categories),projects:list(x.projects),transactions:list(x.transactions),forecasts:list(x.forecasts),users:list(x.users),dashboard:object(x.dashboard),dashboardKpi:object(x.dashboardKpi),projection:object(x.projection)};
+}
+function showLogin(){
+  const app=$('appScreen'),login=$('loginScreen');
+  if(app)app.classList.add('hide');
+  if(login)login.classList.remove('hide');
+  setTimeout(()=>{const email=$('email');if(email)email.focus();},60);
+}
+function showApp(){
+  const login=$('loginScreen'),app=$('appScreen');
+  if(login)login.classList.add('hide');
+  if(app)app.classList.remove('hide');
+}
+function prepareAppFrame(){
+  const u=object(S.data&&S.data.user),name=String(u.Name||'User'),role=String(u.Role||'USER').toUpperCase();
+  setText('avatar',name.charAt(0).toUpperCase()||'U');
+  setText('sideName',name);
+  setText('sideRole',role==='ADMIN'?'Administrator':'User');
+  setText('topName',name);
+  document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('hide',role!=='ADMIN'));
+  paintBrand(S.data&&S.data.company);
+}
+function setText(id,value){const node=$(id);if(node)node.textContent=String(value===undefined?'':value);}
+function setHtml(id,value){const node=$(id);if(node)node.innerHTML=String(value===undefined?'':value);}
+function paintBrand(c){
+  c=object(c);
+  const name=String(c.CompanyName||'PT PSM');
+  const address=String(c.Address||'Buku Bank PT PSM');
+  const logo=String(c.LogoUrl||'');
+  setText('loginCompanyName',name);setText('loginCompanyAddress',address);
+  setText('loginCompanyNameMobile',name);setText('loginCompanyAddressMobile',address);
+  setText('sideCompanyName',name);setText('sideCompanyAddress',address);
+  setText('topCompany',address||name);
+  const html=logo?`<img src="${esc(logo)}" alt="${esc(name)}" class="h-full w-full object-contain bg-white" onerror="this.remove()">`:'<i class="fa-solid fa-building-columns"></i>';
+  ['loginLogo','loginLogoMobile','sideLogo'].forEach(id=>setHtml(id,html));
+}
+function renderFatal(errorText){
+  const content=$('content');
+  if(!content)return;
+  content.innerHTML=`<section class="mx-auto max-w-2xl rounded-2xl border border-red-200 bg-white p-7 shadow-panel"><div class="flex gap-4"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-red-100 text-red-700"><i class="fa-solid fa-triangle-exclamation"></i></span><div><p class="text-lg font-extrabold text-slate-900">Halaman aplikasi tidak dapat dirender</p><p class="mt-2 text-sm leading-6 text-slate-600">Login telah diterima, tetapi ada data atau tampilan yang perlu diperbaiki. Halaman tidak dibiarkan kosong.</p><pre class="mt-4 whitespace-pre-wrap rounded-xl bg-slate-950 p-4 text-xs leading-5 text-slate-100">${esc(errorText||'Kesalahan tidak diketahui.')}</pre><div class="mt-5 flex flex-wrap gap-2"><button class="primary" onclick="reloadAppFrame()"><i class="fa-solid fa-rotate"></i>Muat Ulang Tampilan</button><button class="secondary" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i>Kembali ke Login</button></div></div></div></section>`;
+}
+async function reloadAppFrame(){
+  try{const ok=await loadApp();if(ok)toast('Tampilan berhasil dimuat ulang.','ok');}catch(e){renderFatal(message(e));}
+}
+function togglePassword(){const input=$('password');input.type=input.type==='password'?'text':'password';$('eye').innerHTML=`<i class="fa-regular ${input.type==='password'?'fa-eye':'fa-eye-slash'}"></i>`;}
+
+/* ---------- NAV ---------- */
+function go(route){
+  const allowed=['dashboard','transactions','forecast','reports','company','categories','projects','accounts','users'];
+  if(!allowed.includes(route))route='dashboard';
+  const adminRoutes=['company','categories','projects','accounts','users'];
+  if(adminRoutes.includes(route)&&String(object(S.data).user?.Role||'').toUpperCase()!=='ADMIN'){toast('Fitur ini hanya untuk Administrator.','bad');route='dashboard';}
+  S.route=route;render();
+}
+function render(){
+  if(!S.data)return;
+  try{
+    document.querySelectorAll('[data-route]').forEach(b=>b.classList.toggle('active',b.dataset.route===S.route));
+    const meta={dashboard:['Dashboard','Ringkasan saldo dan aktivitas terbaru'],transactions:['Transaksi Buku Bank','Pencatatan pemasukan dan pengeluaran aktual'],forecast:['Proyeksi Cash Flow','Estimasi kecukupan kas berdasarkan rencana transaksi'],reports:['Laporan','Buku bank, arus kas aktual, dan perbandingan proyeksi'],company:['Setup Perusahaan','Logo dan identitas pada halaman aplikasi'],categories:['Master Kategori','Kelompokkan arus masuk dan keluar'],projects:['Master Project','Project untuk pencatatan transaksi dan proyeksi'],accounts:['Rekening Bank','Kelola rekening dan saldo awal'],users:['User & Hak Akses','Kelola user, peran, dan password']}[S.route]||['Dashboard','Ringkasan'];
+    setText('title',meta[0]);setText('subtitle',meta[1]);
+    if(S.route==='dashboard')renderDashboard();
+    if(S.route==='transactions')renderTransactions();
+    if(S.route==='forecast')renderForecast();
+    if(S.route==='reports')renderReports();
+    if(S.route==='company')renderCompany();
+    if(S.route==='categories')renderCategories();
+    if(S.route==='projects')renderProjects();
+    if(S.route==='accounts')renderAccounts();
+    if(S.route==='users')renderUsers();
+  }catch(e){
+    renderFatal(message(e));
+  }
+}
+
+/* ---------- DASHBOARD ---------- */
+function renderDashboard(){
+  const fallback=object(S.data.dashboard),kpi=object(S.data.dashboardKpi),summary=object(kpi.summary),meta=object(kpi.meta),cards=list(kpi.cards);
+  const hasKpi=!!(kpi&&summary&&Object.keys(summary).length);
+  const startDate=String(meta.startDate||monthStartLocal());
+  const endDate=String(meta.endDate||today());
+  const accountId=String(meta.accountId||'');
+  const horizon=plain(meta.horizonDays||90);
+  const accountLabel=String(meta.accountLabel||'Semua Rekening');
+  const health=object(summary.healthStatus);
+  const projection=object(kpi.projection||S.data.projection);
+  const forecast=object(kpi.forecastVsActual);
+  const accounts=hasKpi?list(kpi.accountSummary):list(fallback.accountSummary);
+  const categories=list(kpi.topExpenseCategories);
+  const projects=list(kpi.topExpenseProjects);
+  const largest=list(kpi.largestTransactions);
+  const trend=list(kpi.cashFlowTrend);
+  const oldRecent=list(fallback.recentTransactions);
+  const defaultCards=cards.length?cards:[
+    {id:'totalBalance',title:'Total Saldo Kas',value:fallback.totalBalance,format:'currency',tone:'success',description:'Saldo total dari seluruh rekening.'},
+    {id:'periodIncome',title:'Kas Masuk',value:fallback.totalIncome,format:'currency',tone:'success'},
+    {id:'periodExpense',title:'Kas Keluar',value:fallback.totalExpense,format:'currency',tone:'danger'},
+    {id:'transactionCount',title:'Jumlah Transaksi',value:fallback.transactionCount,format:'number',tone:'neutral'}
+  ];
+
+  $('content').innerHTML=`
+    <section class="overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 via-white to-indigo-50 p-5 shadow-panel">
+      <div class="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+        <div>
+          <p class="text-sm font-extrabold uppercase tracking-[.14em] text-blue-700">Dashboard KPI Buku Bank</p>
+          <h2 class="mt-2 text-2xl font-black text-slate-900">Kontrol kesehatan kas dan arus bank</h2>
+          <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Periode ${esc(startDate)} s.d. ${esc(endDate)} · ${esc(accountLabel)} · Proyeksi ${number(horizon||90)} hari.</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1.25fr_1fr_1fr_.8fr_auto]">
+          <div><label class="label">Rekening</label><select id="kpiAccount" class="select">${kpiAccountOptions(accountId)}</select></div>
+          <div><label class="label">Tanggal Mulai</label><input id="kpiStart" type="date" class="input" value="${attr(startDate)}"></div>
+          <div><label class="label">Tanggal Akhir</label><input id="kpiEnd" type="date" class="input" value="${attr(endDate)}"></div>
+          <div><label class="label">Forecast</label><select id="kpiHorizon" class="select">${[30,60,90,180,365].map(d=>`<option value="${d}" ${d===Number(horizon)?'selected':''}>${d} hari</option>`).join('')}</select></div>
+          <button id="kpiApplyButton" class="primary self-end" onclick="applyKpiFilters()"><i class="fa-solid fa-filter"></i>Terapkan</button>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700 hover:border-blue-300 hover:text-blue-700" onclick="quickKpiRange('month')">Bulan Ini</button>
+        <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700 hover:border-blue-300 hover:text-blue-700" onclick="quickKpiRange('last30')">30 Hari</button>
+        <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-700 hover:border-blue-300 hover:text-blue-700" onclick="quickKpiRange('year')">Tahun Ini</button>
+      </div>
+    </section>
+
+    <section class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      ${defaultCards.slice(0,8).map(card=>kpiCard(card)).join('')}
+    </section>
+
+    <section class="mt-6 overflow-hidden rounded-2xl border ${kpiToneBorder(health.tone||(object(projection).cashSufficient===false?'danger':'success'))} bg-white shadow-panel">
+      <div class="flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${kpiToneIcon(health.tone||'success')} text-white"><i class="fa-solid ${health.tone==='danger'?'fa-triangle-exclamation':health.tone==='warning'?'fa-circle-exclamation':'fa-shield-heart'}"></i></span>
+          <div>
+            <p class="text-lg font-black text-slate-900">${esc(health.label||((projection.cashSufficient===false)?'Risiko Defisit':'Aman'))}</p>
+            <p class="mt-1 text-sm leading-6 text-slate-600">${esc(health.message||'Kondisi kas dihitung dari saldo aktual, transaksi periode berjalan, dan forecast cash flow.')}</p>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs font-bold">
+              <span class="pill bg-slate-100 text-slate-700">Saldo terendah: ${rupiah(projection.lowestBalance)}</span>
+              <span class="pill bg-slate-100 text-slate-700">Tanggal risiko: ${esc(projection.lowestDate||'-')}</span>
+              <span class="pill ${projection.cashSufficient===false?'bg-red-50 text-red-700':'bg-emerald-50 text-emerald-700'}">Defisit: ${rupiah(projection.deficit)}</span>
+            </div>
+          </div>
+        </div>
+        <button class="secondary" onclick="go('forecast')"><i class="fa-solid fa-chart-line"></i>Lihat Proyeksi</button>
+      </div>
+    </section>
+
+    <section class="mt-6 grid gap-6 xl:grid-cols-[1fr_1fr]">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <div><p class="font-extrabold text-slate-900">Top Kategori Pengeluaran</p><p class="mt-1 text-xs text-slate-500">Kategori dengan nominal keluar terbesar pada periode KPI.</p></div>
+          <span class="pill bg-red-50 text-red-700">${categories.length} kategori</span>
+        </div>
+        <div class="p-5">${kpiRankList(categories,'category')}</div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <div><p class="font-extrabold text-slate-900">Top Project Pengeluaran</p><p class="mt-1 text-xs text-slate-500">Project dengan penggunaan kas terbesar pada periode KPI.</p></div>
+          <span class="pill bg-amber-50 text-amber-700">${projects.length} project</span>
+        </div>
+        <div class="p-5">${kpiRankList(projects,'project')}</div>
+      </div>
+    </section>
+
+    <section class="mt-6 grid gap-6 xl:grid-cols-[1.18fr_.82fr]">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <div><p class="font-extrabold text-slate-900">Ringkasan KPI per Rekening</p><p class="mt-1 text-xs text-slate-500">Saldo aktual dan aktivitas transaksi periode terpilih.</p></div>
+          <span class="pill bg-blue-50 text-blue-700">${accounts.length} rekening</span>
+        </div>
+        <div class="soft-scroll overflow-x-auto">
+          <table>
+            <thead><tr><th>Rekening</th><th>Saldo Saat Ini</th><th>Masuk Periode</th><th>Keluar Periode</th><th>Net</th><th>Transaksi</th></tr></thead>
+            <tbody>${accounts.length?accounts.map(a=>accountKpiRow(a)).join(''):empty(6,'Belum ada rekening bank.')}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+        <div class="border-b border-slate-100 px-5 py-4">
+          <p class="font-extrabold text-slate-900">Forecast vs Aktual</p>
+          <p class="mt-1 text-xs text-slate-500">Perbandingan forecast cash flow dengan transaksi aktual periode ini.</p>
+        </div>
+        <div class="p-5">${forecastActualBox(forecast)}</div>
+      </div>
+    </section>
+
+    <section class="mt-6 grid gap-6 xl:grid-cols-[.9fr_1.1fr]">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+        <div class="border-b border-slate-100 px-5 py-4">
+          <p class="font-extrabold text-slate-900">Trend Cash Flow Harian</p>
+          <p class="mt-1 text-xs text-slate-500">Visual ringkas net cash flow harian dalam periode KPI.</p>
+        </div>
+        <div class="p-5">${cashFlowTrendBox(trend)}</div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <div><p class="font-extrabold text-slate-900">${hasKpi?'Pengeluaran Terbesar':'Aktivitas Terbaru'}</p><p class="mt-1 text-xs text-slate-500">${hasKpi?'Transaksi keluar dengan nominal terbesar pada periode KPI.':'Delapan transaksi terkini.'}</p></div>
+        </div>
+        <div class="divide-y divide-slate-100">${hasKpi?(largest.length?largest.map(t=>largestExpenseItem(t)).join(''):'<div class="px-5 py-12 text-center text-sm text-slate-500">Belum ada transaksi pengeluaran pada periode ini.</div>'):(oldRecent.length?oldRecent.map(t=>activity(t)).join(''):'<div class="px-5 py-12 text-center text-sm text-slate-500">Belum ada transaksi.</div>')}</div>
+      </div>
+    </section>`;
+}
+
+async function applyKpiFilters(){
+  const start=$('kpiStart')?$('kpiStart').value:'';
+  const end=$('kpiEnd')?$('kpiEnd').value:'';
+  const accountId=$('kpiAccount')?$('kpiAccount').value:'';
+  const horizonDays=$('kpiHorizon')?$('kpiHorizon').value:90;
+  if(!start||!end){toast('Tanggal KPI wajib diisi.','bad');return;}
+  if(start>end){toast('Tanggal akhir KPI tidak boleh lebih awal dari tanggal mulai.','bad');return;}
+  const button=$('kpiApplyButton');
+  busy(button,true,'Memuat KPI...');
+  S.kpiLoading=true;
+  try{
+    const data=await call('getDashboardKPI',S.token,{startDate:start,endDate:end,accountId:accountId,horizonDays:horizonDays,topLimit:5});
+    S.data.dashboardKpi=object(data);
+    toast('Dashboard KPI berhasil diperbarui.','ok');
+    renderDashboard();
+  }catch(e){
+    toast(message(e),'bad');
+  }finally{
+    S.kpiLoading=false;
+    busy(button,false);
+  }
+}
+
+function quickKpiRange(type){
+  const end=today();
+  let start=monthStartLocal();
+  if(type==='last30')start=addLocalDays(end,-29);
+  if(type==='year')start=end.slice(0,4)+'-01-01';
+  if($('kpiStart'))$('kpiStart').value=start;
+  if($('kpiEnd'))$('kpiEnd').value=end;
+  applyKpiFilters();
+}
+
+function kpiAccountOptions(selected){
+  return `<option value="" ${!selected?'selected':''}>Semua Rekening</option>`+list(S.data&&S.data.accounts).map(a=>{
+    const label=[a.BankName,a.AccountName,a.AccountNumber].filter(Boolean).join(' — ')||a.ID||'Rekening';
+    return `<option value="${attr(a.ID)}" ${String(selected)===String(a.ID)?'selected':''}>${esc(label)}</option>`;
+  }).join('');
+}
+
+function kpiCard(card){
+  card=object(card);
+  const tone=card.tone||'neutral';
+  const value=card.displayValue||formatKpiValue(card.value,card.format);
+  const cmp=object(card.comparison);
+  const desc=card.description?`<p class="mt-3 text-xs leading-5 text-slate-500">${esc(card.description)}</p>`:'';
+  return `<div class="metric-card rounded-2xl border border-slate-200 bg-white p-5 shadow-panel">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0"><p class="metric-label text-sm font-semibold text-slate-500">${esc(card.title||'KPI')}</p><p class="money-value mt-2 font-extrabold text-slate-900">${esc(value)}</p></div>
+      <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl ${kpiToneIcon(tone)} text-white"><i class="fa-solid ${kpiIcon(card.id,tone)}"></i></span>
+    </div>
+    ${cmp&&cmp.direction?kpiComparisonBadge(cmp):''}
+    ${desc}
+  </div>`;
+}
+
+function formatKpiValue(value,format){
+  if(format==='currency')return rupiah(value);
+  if(format==='percent')return percent(value);
+  if(format==='days')return value===null||value===undefined||String(value)===''?'Tidak terbatas':number(Math.round(plain(value)))+' hari';
+  if(format==='status')return String(value);
+  return number(value);
+}
+
+function kpiIcon(id,tone){
+  const map={totalBalance:'fa-wallet',periodIncome:'fa-arrow-trend-up',periodExpense:'fa-arrow-trend-down',netCashFlow:'fa-scale-balanced',expenseRatio:'fa-percent',cashRunway:'fa-hourglass-half',projectedEndingBalance:'fa-chart-line',cashRisk:'fa-shield-heart',transactionCount:'fa-receipt'};
+  if(tone==='danger')return 'fa-triangle-exclamation';
+  if(tone==='warning')return map[id]||'fa-circle-exclamation';
+  return map[id]||'fa-chart-simple';
+}
+function kpiToneIcon(tone){return tone==='danger'?'bg-red-600':tone==='warning'?'bg-amber-500':tone==='success'?'bg-emerald-600':'bg-blue-600';}
+function kpiToneText(tone){return tone==='danger'?'text-red-700':tone==='warning'?'text-amber-700':tone==='success'?'text-emerald-700':'text-blue-700';}
+function kpiToneBorder(tone){return tone==='danger'?'border-red-200':tone==='warning'?'border-amber-200':'border-emerald-200';}
+function percent(v){return new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format(plain(v))+'%';}
+function kpiComparisonBadge(cmp){
+  const up=cmp.direction==='up',down=cmp.direction==='down';
+  const cls=up?'bg-emerald-50 text-emerald-700':down?'bg-red-50 text-red-700':'bg-slate-100 text-slate-600';
+  const icon=up?'fa-arrow-up':down?'fa-arrow-down':'fa-minus';
+  return `<div class="mt-3 inline-flex items-center gap-1 rounded-full ${cls} px-2.5 py-1 text-xs font-extrabold"><i class="fa-solid ${icon}"></i>${percent(Math.abs(plain(cmp.percentChange)))} vs periode sebelumnya</div>`;
+}
+
+function kpiRankList(rows,type){
+  rows=list(rows);
+  if(!rows.length)return '<div class="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">Belum ada data pengeluaran pada periode ini.</div>';
+  const max=Math.max.apply(null,rows.map(r=>plain(r.amount)))||1;
+  return `<div class="space-y-4">${rows.map((r,i)=>{
+    const pct=Math.max(0,Math.min(100,plain(r.amount)/max*100));
+    return `<div>
+      <div class="mb-2 flex items-center justify-between gap-3">
+        <div class="min-w-0"><p class="truncate text-sm font-extrabold text-slate-800">${i+1}. ${esc(r.name||'-')}</p><p class="text-xs text-slate-500">${number(r.count||0)} transaksi · ${percent(r.percentage||0)} dari pengeluaran</p></div>
+        <p class="shrink-0 text-sm font-black ${type==='project'?'text-amber-700':'text-red-700'}">${rupiah(r.amount)}</p>
+      </div>
+      <div class="h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${type==='project'?'bg-amber-500':'bg-red-500'}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function accountKpiRow(a){
+  const label=a.AccountLabel||[a.BankName,a.AccountName,a.AccountNumber].filter(Boolean).join(' — ')||a.bankName||'-';
+  const current=a.CurrentBalance!==undefined?a.CurrentBalance:a.balance;
+  const income=a.PeriodIncome!==undefined?a.PeriodIncome:a.income;
+  const expense=a.PeriodExpense!==undefined?a.PeriodExpense:a.expense;
+  const net=a.PeriodNet!==undefined?a.PeriodNet:(plain(income)-plain(expense));
+  const count=a.PeriodTransactionCount!==undefined?a.PeriodTransactionCount:'-';
+  return `<tr><td><p class="font-bold text-slate-800">${esc(label)}</p><p class="mt-1 text-xs text-slate-500">${esc(a.Active||a.active||'')}</p></td><td class="font-extrabold text-navy-800">${rupiah(current)}</td><td class="font-bold text-emerald-700">${rupiah(income)}</td><td class="font-bold text-red-700">${rupiah(expense)}</td><td class="font-extrabold ${plain(net)>=0?'text-emerald-700':'text-red-700'}">${rupiah(net)}</td><td>${esc(count)}</td></tr>`;
+}
+
+function forecastActualBox(f){
+  f=object(f);
+  const acc=f.netAccuracyPercent===undefined?0:f.netAccuracyPercent;
+  const expAcc=f.expenseAccuracyPercent===undefined?0:f.expenseAccuracyPercent;
+  return `<div class="space-y-4">
+    ${miniKpiLine('Forecast Net',rupiah(f.forecastNet),'fa-bullseye','text-blue-700')}
+    ${miniKpiLine('Aktual Net',rupiah(f.actualNet),'fa-receipt','text-emerald-700')}
+    ${miniKpiLine('Variance Net',rupiah(f.netVariance),'fa-scale-balanced',plain(f.netVariance)>=0?'text-emerald-700':'text-red-700')}
+    <div class="rounded-2xl bg-slate-50 p-4">
+      <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-500">Akurasi Net</span><span class="text-sm font-black text-slate-900">${percent(acc)}</span></div>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-blue-600" style="width:${Math.max(0,Math.min(100,plain(acc)))}%"></div></div>
+      <div class="mt-3 flex items-center justify-between"><span class="text-xs font-extrabold text-slate-500">Akurasi Pengeluaran</span><span class="text-sm font-black text-slate-900">${percent(expAcc)}</span></div>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-emerald-600" style="width:${Math.max(0,Math.min(100,plain(expAcc)))}%"></div></div>
+    </div>
+    <p class="text-xs leading-5 text-slate-500">Data dihitung dari ${number(f.forecastCount||0)} forecast dan ${number(f.actualCount||0)} transaksi aktual.</p>
+  </div>`;
+}
+function miniKpiLine(label,value,icon,cls){return`<div class="flex items-center justify-between rounded-2xl border border-slate-100 p-4"><div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-xl bg-slate-100 ${cls}"><i class="fa-solid ${icon}"></i></span><span class="text-sm font-bold text-slate-600">${label}</span></div><span class="text-sm font-black ${cls}">${value}</span></div>`;}
+
+function cashFlowTrendBox(rows){
+  rows=list(rows).filter(r=>plain(r.Income)||plain(r.Expense)||plain(r.Net));
+  if(!rows.length)return '<div class="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center text-sm text-slate-500">Belum ada transaksi untuk grafik ringkas.</div>';
+  rows=rows.slice(-14);
+  const max=Math.max.apply(null,rows.map(r=>Math.abs(plain(r.Net))))||1;
+  return `<div class="space-y-3">${rows.map(r=>{
+    const net=plain(r.Net),w=Math.max(6,Math.min(100,Math.abs(net)/max*100));
+    return `<div class="grid grid-cols-[88px_1fr_116px] items-center gap-3 text-xs"><span class="font-bold text-slate-500">${esc(r.Date)}</span><div class="h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${net>=0?'bg-emerald-500':'bg-red-500'}" style="width:${w}%"></div></div><span class="text-right font-black ${net>=0?'text-emerald-700':'text-red-700'}">${rupiah(net)}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function largestExpenseItem(t){
+  return `<div class="flex gap-3 px-5 py-4"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-100 text-red-700"><i class="fa-solid fa-arrow-up"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-slate-800">${esc(t.Description||'-')}</p><p class="mt-1 text-xs text-slate-500">${esc(t.Date||'-')} · ${esc(t.Category||'Tanpa kategori')}${t.Project?' · '+esc(t.Project):''}</p><p class="mt-1 text-xs text-slate-400">${esc(t.AccountLabel||'')}</p></div><p class="whitespace-nowrap text-sm font-extrabold text-red-700">- ${rupiah(t.Amount)}</p></div>`;
+}
+
+function monthStartLocal(){return today().slice(0,8)+'01';}
+function addLocalDays(date,days){const p=String(date).split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()+Number(days||0));const off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,10);}
+function stat(label,value,icon,color){return`<div class="metric-card rounded-2xl border border-slate-200 bg-white p-5 shadow-panel"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><p class="metric-label text-sm font-semibold text-slate-500">${label}</p><p class="money-value mt-2 font-extrabold text-slate-900">${value}</p></div><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl ${color} text-white"><i class="fa-solid ${icon}"></i></span></div></div>`}
+function activity(t){const inc=String(t.Type||'').toUpperCase()==='MASUK',amount=inc?t.Credit:t.Debit;return`<div class="flex gap-3 px-5 py-4"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl ${inc?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}"><i class="fa-solid ${inc?'fa-arrow-down':'fa-arrow-up'}"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-slate-800">${esc(t.Description||'-')}</p><p class="mt-1 text-xs text-slate-500">${esc(t.Date||'-')} · ${esc(t.Category||'Tanpa kategori')}${t.Project?' · '+esc(t.Project):''}</p></div><p class="whitespace-nowrap text-sm font-extrabold ${inc?'text-emerald-700':'text-red-700'}">${inc?'+':'-'} ${rupiah(amount)}</p></div>`}
+
+/* ---------- TRANSACTION ---------- */
+function renderTransactions(){
+  $('content').innerHTML=`<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 xl:flex-row xl:items-center xl:justify-between"><div><p class="font-extrabold text-slate-900">Daftar Transaksi</p><p class="mt-1 text-xs text-slate-500">Transaksi aktual dapat dipetakan ke kategori dan project.</p></div><div class="flex flex-col gap-2 sm:flex-row"><input id="trxSearch" class="input py-2" placeholder="Cari transaksi..."><select id="trxFilter" class="select py-2"><option value="">Semua Jenis</option><option value="MASUK">Masuk</option><option value="KELUAR">Keluar</option></select><button class="primary whitespace-nowrap" onclick="openTransaction()"><i class="fa-solid fa-plus"></i>Tambah</button></div></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th>Kategori</th><th>Project</th><th>Rekening</th><th class="text-right">Nominal</th><th class="text-center">Aksi</th></tr></thead><tbody id="trxRows"></tbody></table></div></section>`;
+  $('trxSearch').addEventListener('input',drawTransactions);$('trxFilter').addEventListener('change',drawTransactions);drawTransactions();
+}
+function drawTransactions(){
+  const q=String($('trxSearch').value||'').toLowerCase(),type=String($('trxFilter').value||'').toUpperCase(),map=accountMap(),u=object(S.data.user);
+  const rows=list(S.data.transactions).filter(t=>{const text=[t.Date,t.TransactionDateTime,t.TransactionKind,t.RecipientName,t.Description,t.ReferenceNo,t.Category,t.Project,map[t.BankAccountId]].join(' ').toLowerCase();return(!q||text.includes(q))&&(!type||String(t.Type).toUpperCase()===type);});
+  $('trxRows').innerHTML=rows.length?rows.slice().sort((a,b)=>(String(b.Date||'')+String(b.CreatedAt||'')).localeCompare(String(a.Date||'')+String(a.CreatedAt||''))).map(t=>{const inc=String(t.Type).toUpperCase()==='MASUK',can=String(u.Role).toUpperCase()==='ADMIN'||String(t.CreatedBy)===String(u.ID),amount=inc?t.Credit:t.Debit;return`<tr><td class="whitespace-nowrap font-medium">${esc(t.Date||'-')}</td><td><span class="pill ${inc?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${inc?'MASUK':'KELUAR'}</span></td><td><p class="font-bold text-slate-800">${esc(t.Description||'-')}</p>${t.ReferenceNo?`<p class="mt-1 text-xs text-slate-500">${esc(t.ReferenceNo)}</p>`:''}</td><td>${esc(t.Category||'-')}</td><td>${esc(t.Project||'-')}</td><td>${esc(map[t.BankAccountId]||'-')}</td><td class="text-right font-extrabold ${inc?'text-emerald-700':'text-red-700'}">${inc?'+':'-'} ${rupiah(amount)}</td><td class="text-center">${can?`<button class="quiet" onclick="openTransaction('${attr(t.ID)}')"><i class="fa-solid fa-pen"></i></button><button class="danger ml-1" onclick="deleteTransaction('${attr(t.ID)}')"><i class="fa-solid fa-trash"></i></button>`:'<span class="text-xs text-slate-400">Tidak diizinkan</span>'}</td></tr>`}).join(''):empty(8,'Belum ada transaksi yang sesuai.');
+}
+function openTransaction(id=''){
+  const item=id?list(S.data.transactions).find(x=>x.ID===id):null,accounts=list(S.data.accounts);
+  if(!accounts.length){toast('Tambahkan rekening bank terlebih dahulu.','bad');go('accounts');return;}
+  const type=String(item?.Type||'KELUAR').toUpperCase()==='MASUK'?'MASUK':'KELUAR';
+  const defaultKind=item?.TransactionKind||(type==='KELUAR'?'Reimburse':'Penerimaan');
+  modal(item?'Ubah Transaksi':'Tambah Transaksi','Transaksi Aktual',`<form id="transactionForm" class="grid gap-4 md:grid-cols-2">
+    <input id="txId" type="hidden" value="${attr(item?.ID||'')}">
+    <div><label class="label">Tanggal & Jam Transaksi</label><input id="txDateTime" type="datetime-local" class="input" value="${attr(transactionDateTimeLocal(item))}" required></div>
+    <div><label class="label">Arus Kas</label><select id="txType" class="select"><option value="MASUK" ${type==='MASUK'?'selected':''}>Masuk</option><option value="KELUAR" ${type==='KELUAR'?'selected':''}>Keluar</option></select></div>
+    <div><label class="label">Jenis Transaksi</label><input id="txKind" class="input" value="${attr(defaultKind)}" placeholder="Contoh: Reimburse, Transfer, Pembayaran Vendor"></div>
+    <div><label class="label">Nama Penerima / Pengirim</label><input id="txRecipient" class="input" value="${attr(item?.RecipientName||'')}" placeholder="Contoh: KODRAT RAMADHAN"></div>
+    <div class="md:col-span-2"><label class="label">Rekening Bank</label><select id="txAccount" class="select">${accountOptions(item?.BankAccountId)}</select></div>
+    <div class="md:col-span-2"><label class="label">Keterangan</label><input id="txDesc" class="input" value="${attr(item?.Description||'')}" placeholder="Contoh: Pembelian token listrik untuk Kost Project TL" required></div>
+    <div><label class="label">Judul / Kategori</label><select id="txCategory" class="select">${categoryOptions(type,item?.CategoryId||'')}</select></div>
+    <div><label class="label">Project</label><select id="txProject" class="select">${projectOptions(item?.ProjectId||'')}</select></div>
+    <div><label class="label">Nomor Referensi</label><input id="txReference" class="input" value="${attr(item?.ReferenceNo||'')}" placeholder="Opsional"></div>
+    <div><label class="label">Nominal (Rp)</label><input id="txAmount" type="number" min="1" step="0.01" class="input" value="${attr(item?plain(type==='MASUK'?item.Credit:item.Debit):'')}" required></div>
+    <div class="md:col-span-2 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800"><i class="fa-solid fa-file-excel mr-1"></i>Jenis transaksi, penerima, tanggal-jam, kategori, project, nominal, dan keterangan akan digunakan pada Laporan Pengeluaran Excel.</div>
+    ${formErrorHtml()}
+    <div class="md:col-span-2 flex justify-end gap-2"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button id="saveButton" type="submit" class="primary"><i class="fa-solid fa-floppy-disk"></i>Simpan Transaksi</button></div>
+  </form>`);
+  $('txType').addEventListener('change',()=>{
+    const previous=$('txCategory').value;
+    $('txCategory').innerHTML=categoryOptions($('txType').value,previous);
+    if(!$('txKind').value.trim())$('txKind').value=$('txType').value==='KELUAR'?'Pengeluaran':'Penerimaan';
+  });
+  $('transactionForm').addEventListener('submit',async e=>{
+    e.preventDefault();formError('');busy($('saveButton'),true,'Menyimpan...');
+    try{
+      const dateTime=$('txDateTime').value;
+      await call('saveTransaction',S.token,{
+        id:$('txId').value,
+        date:String(dateTime||'').slice(0,10),
+        transactionDateTime:dateTime,
+        type:$('txType').value,
+        transactionKind:$('txKind').value.trim(),
+        recipientName:$('txRecipient').value.trim(),
+        bankAccountId:$('txAccount').value,
+        description:$('txDesc').value.trim(),
+        referenceNo:$('txReference').value.trim(),
+        categoryId:$('txCategory').value,
+        projectId:$('txProject').value,
+        amount:$('txAmount').value
+      });
+      closeModal();await reload('Transaksi berhasil disimpan.');
+    }catch(x){formError(message(x));}finally{busy($('saveButton'),false);}
+  });
+}
+
+/* ---------- CASH FLOW FORECAST ---------- */
+function renderForecast(){
+  const p=object(S.data.projection),timeline=list(p.timeline),forecasts=list(p.forecastRows),map=accountMap();
+  $('content').innerHTML=`
+    <section class="rounded-2xl border ${p.cashSufficient?'border-emerald-200':'border-red-200'} bg-white p-5 shadow-panel"><div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between"><div><p class="text-sm font-extrabold text-slate-900">Analisis Kecukupan Cash Flow</p><p class="mt-1 text-xs text-slate-500">Menggunakan saldo aktual saat ini dan proyeksi berstatus Planned atau Confirmed.</p></div><div class="flex flex-wrap gap-2"><div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">${[30,60,90,180].map(d=>`<button class="rounded-lg px-3 py-2 text-xs font-extrabold ${S.horizon===d?'bg-navy-800 text-white':'text-slate-600 hover:bg-white'}" onclick="changeHorizon(${d})">${d} Hari</button>`).join('')}</div><button class="primary" onclick="openForecast()"><i class="fa-solid fa-plus"></i>Tambah Proyeksi</button></div></div></section>
+    <section class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5">${stat('Kas Saat Ini',rupiah(p.currentCash),'fa-wallet','bg-blue-600')}${stat('Proyeksi Masuk',rupiah(p.forecastIncome),'fa-arrow-trend-up','bg-emerald-600')}${stat('Proyeksi Keluar',rupiah(p.forecastExpense),'fa-arrow-trend-down','bg-red-600')}${stat('Saldo Akhir',rupiah(p.projectedEndingBalance),'fa-flag-checkered','bg-violet-600')}<div class="metric-card rounded-2xl border ${p.cashSufficient?'border-emerald-200 bg-emerald-50':'border-red-200 bg-red-50'} p-5 shadow-panel"><p class="metric-label text-sm font-semibold ${p.cashSufficient?'text-emerald-700':'text-red-700'}">${p.cashSufficient?'Cash Flow Cukup':'Risiko Defisit'}</p><p class="money-value mt-2 font-extrabold ${p.cashSufficient?'text-emerald-800':'text-red-800'}">${rupiah(p.lowestBalance)}</p><p class="mt-2 break-words text-xs leading-5 ${p.cashSufficient?'text-emerald-700':'text-red-700'}">Titik terendah: ${esc(p.lowestDate||'-')}</p></div></section>
+    <section class="mt-6 grid gap-6 xl:grid-cols-[1.08fr_.92fr]"><div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Timeline Saldo Proyeksi</p><p class="mt-1 text-xs text-slate-500">${esc(p.startDate||'-')} s.d. ${esc(p.endDate||'-')}</p></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Tanggal</th><th>Masuk</th><th>Keluar</th><th>Net</th><th>Saldo Berjalan</th></tr></thead><tbody>${timeline.length?timeline.map(x=>`<tr><td class="font-medium">${esc(x.date)}</td><td class="font-bold text-emerald-700">${rupiah(x.income)}</td><td class="font-bold text-red-700">${rupiah(x.expense)}</td><td class="font-bold ${plain(x.net)>=0?'text-emerald-700':'text-red-700'}">${plain(x.net)>=0?'+':''}${rupiah(x.net)}</td><td class="font-extrabold ${plain(x.balance)>=0?'text-navy-800':'text-red-700'}">${rupiah(x.balance)}</td></tr>`).join(''):empty(5,'Belum ada proyeksi aktif pada periode ini.')}</tbody></table></div></div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Rencana Cash Flow</p><p class="mt-1 text-xs text-slate-500">Urut berdasarkan tanggal proyeksi.</p></div><div class="soft-scroll max-h-[420px] divide-y divide-slate-100 overflow-y-auto">${forecasts.length?forecasts.map(f=>forecastLine(f,map)).join(''):'<div class="px-5 py-12 text-center text-sm text-slate-500">Belum ada proyeksi aktif.</div>'}</div></div></section>
+    <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 lg:flex-row lg:items-center lg:justify-between"><div><p class="font-extrabold text-slate-900">Daftar Proyeksi Cash Flow</p><p class="mt-1 text-xs text-slate-500">Rencana pemasukan dan pengeluaran yang digunakan untuk perhitungan.</p></div><button class="primary" onclick="openForecast()"><i class="fa-solid fa-plus"></i>Tambah Proyeksi</button></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Tanggal</th><th>Arus Kas</th><th>Keterangan</th><th>Kategori</th><th>Project</th><th>Status</th><th class="text-right">Nominal</th><th class="text-center">Aksi</th></tr></thead><tbody id="forecastRows"></tbody></table></div></section>`;
+  drawForecasts();
+}
+function forecastLine(f,map){const inc=String(f.Type).toUpperCase()==='MASUK';return`<div class="flex gap-3 px-5 py-4"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl ${inc?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}"><i class="fa-solid ${inc?'fa-arrow-down':'fa-arrow-up'}"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-bold text-slate-800">${esc(f.Description||'-')}</p><p class="mt-1 text-xs text-slate-500">${esc(f.Date||'-')} · ${esc(f.Category||'Tanpa kategori')} · ${esc(map[f.BankAccountId]||'-')}</p></div><p class="whitespace-nowrap text-sm font-extrabold ${inc?'text-emerald-700':'text-red-700'}">${inc?'+':'-'} ${rupiah(f.Amount)}</p></div>`}
+function drawForecasts(){
+  const u=object(S.data.user),rows=list(S.data.forecasts);
+  $('forecastRows').innerHTML=rows.length?rows.slice().sort((a,b)=>String(a.Date||'').localeCompare(String(b.Date||''))).map(f=>{const inc=String(f.Type).toUpperCase()==='MASUK',can=String(u.Role).toUpperCase()==='ADMIN'||String(f.CreatedBy)===String(u.ID),status=String(f.Status||'PLANNED').toUpperCase();return`<tr><td class="whitespace-nowrap font-medium">${esc(f.Date||'-')}</td><td><span class="pill ${inc?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${inc?'MASUK':'KELUAR'}</span></td><td><p class="font-bold text-slate-800">${esc(f.Description||'-')}</p><p class="mt-1 text-xs text-slate-500">${esc(f.BankAccountId?accountMap()[f.BankAccountId]||'-':'-')}</p></td><td>${esc(f.Category||'-')}</td><td>${esc(f.Project||'-')}</td><td>${statusPill(status)}</td><td class="text-right font-extrabold ${inc?'text-emerald-700':'text-red-700'}">${inc?'+':'-'} ${rupiah(f.Amount)}</td><td class="text-center">${can?`<button class="quiet" onclick="openForecast('${attr(f.ID)}')"><i class="fa-solid fa-pen"></i></button><button class="danger ml-1" onclick="deleteForecast('${attr(f.ID)}')"><i class="fa-solid fa-trash"></i></button>`:'<span class="text-xs text-slate-400">Tidak diizinkan</span>'}</td></tr>`}).join(''):empty(8,'Belum ada proyeksi cash flow.');
+}
+async function changeHorizon(days,force=false){
+  if(S.horizon===days&&!force)return;S.horizon=days;
+  try{S.data.projection=object(await call('getCashFlowProjection',S.token,days));renderForecast();}catch(e){toast(message(e),'bad');}
+}
+function openForecast(id=''){
+  const item=id?list(S.data.forecasts).find(x=>x.ID===id):null;
+  if(!list(S.data.accounts).length){toast('Tambahkan rekening bank terlebih dahulu.','bad');go('accounts');return;}
+  modal(item?'Ubah Proyeksi':'Tambah Proyeksi Cash Flow','Perencanaan Arus Kas',`<form id="forecastForm" class="grid gap-4 md:grid-cols-2"><input id="fcId" type="hidden" value="${attr(item?.ID||'')}"><div><label class="label">Tanggal Proyeksi</label><input id="fcDate" type="date" class="input" value="${attr(item?.Date||today())}" required></div><div><label class="label">Arus Kas</label><select id="fcType" class="select"><option value="MASUK" ${String(item?.Type)==='MASUK'?'selected':''}>Masuk</option><option value="KELUAR" ${String(item?.Type)==='KELUAR'?'selected':''}>Keluar</option></select></div><div class="md:col-span-2"><label class="label">Rekening Bank</label><select id="fcAccount" class="select">${accountOptions(item?.BankAccountId)}</select></div><div class="md:col-span-2"><label class="label">Keterangan</label><input id="fcDesc" class="input" value="${attr(item?.Description||'')}" placeholder="Contoh: Pembayaran vendor bulan depan" required></div><div><label class="label">Kategori</label><select id="fcCategory" class="select">${categoryOptions(item?.Type||'MASUK',item?.CategoryId||'')}</select></div><div><label class="label">Project</label><select id="fcProject" class="select">${projectOptions(item?.ProjectId||'')}</select></div><div><label class="label">Status</label><select id="fcStatus" class="select"><option value="PLANNED" ${String(item?.Status||'PLANNED').toUpperCase()==='PLANNED'?'selected':''}>Planned</option><option value="CONFIRMED" ${String(item?.Status).toUpperCase()==='CONFIRMED'?'selected':''}>Confirmed</option><option value="CANCELLED" ${String(item?.Status).toUpperCase()==='CANCELLED'?'selected':''}>Cancelled</option></select></div><div><label class="label">Nominal (Rp)</label><input id="fcAmount" type="number" min="1" step="0.01" class="input" value="${attr(item?plain(item.Amount):'')}" required></div>${formErrorHtml()}<div class="md:col-span-2 flex justify-end gap-2"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button id="saveButton" type="submit" class="primary"><i class="fa-solid fa-floppy-disk"></i>Simpan Proyeksi</button></div></form>`);
+  $('fcType').addEventListener('change',()=>{const old=$('fcCategory').value;$('fcCategory').innerHTML=categoryOptions($('fcType').value,old);});
+  $('forecastForm').addEventListener('submit',async e=>{e.preventDefault();formError('');busy($('saveButton'),true,'Menyimpan...');try{await call('saveForecast',S.token,{id:$('fcId').value,date:$('fcDate').value,type:$('fcType').value,bankAccountId:$('fcAccount').value,description:$('fcDesc').value.trim(),categoryId:$('fcCategory').value,projectId:$('fcProject').value,status:$('fcStatus').value,amount:$('fcAmount').value});closeModal();await reload('Proyeksi cash flow berhasil disimpan.');if(S.route==='forecast')await changeHorizon(S.horizon,true);}catch(x){formError(message(x));}finally{busy($('saveButton'),false);}});
+}
+
+
+/* ---------- REPORTS ---------- */
+
+function monthStart(){
+  return today().slice(0,8)+'01';
+}
+
+function ensureReportState(){
+  if(!S.report || typeof S.report!=='object'){
+    S.report={type:'expenseExcel',accountId:'',startDate:monthStart(),endDate:today(),data:null,loaded:false,loading:false,error:''};
+  }
+  return S.report;
+}
+
+function reportAccountOptions(selected=''){
+  return `<option value="">Semua rekening</option>`+list(S.data.accounts).map(a=>`<option value="${attr(a.ID)}" ${a.ID===selected?'selected':''}>${esc(a.BankName)} — ${esc(a.AccountName)} (${esc(a.AccountNumber)})</option>`).join('');
+}
+
+function reportTab(type,label,icon){
+  const r=ensureReportState(),active=r.type===type;
+  return `<button class="rounded-xl px-3 py-2 text-xs font-extrabold transition ${active?'bg-navy-800 text-white shadow-sm':'text-slate-600 hover:bg-white'}" onclick="changeReportType('${type}')"><i class="fa-solid ${icon} mr-1"></i>${label}</button>`;
+}
+
+function renderReports(){
+  const r=ensureReportState();
+  const result = r.loading
+    ? `<div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-panel"><i class="fa-solid fa-spinner fa-spin text-2xl text-blue-600"></i><p class="mt-3 text-sm font-bold text-slate-700">Menyiapkan laporan...</p></div>`
+    : r.error
+      ? `<div class="rounded-2xl border border-red-200 bg-red-50 px-6 py-8 text-center shadow-panel"><i class="fa-solid fa-triangle-exclamation text-2xl text-red-600"></i><p class="mt-3 font-extrabold text-red-800">Laporan tidak dapat dimuat</p><p class="mx-auto mt-2 max-w-2xl text-sm leading-6 text-red-700">${esc(r.error)}</p><button class="primary mt-4" onclick="retryReport()"><i class="fa-solid fa-rotate"></i>Coba Lagi</button></div>`
+      : r.loaded
+        ? reportOutput(object(r.data),r.type)
+        : `<div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-panel"><i class="fa-regular fa-file-lines text-2xl text-blue-600"></i><p class="mt-3 text-sm font-bold text-slate-700">Menyiapkan laporan...</p></div>`;
+
+  $('content').innerHTML=`
+    <section class="no-print overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 via-white to-indigo-50 p-5 shadow-panel">
+      <div class="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+        <div><p class="text-sm font-extrabold text-navy-900">Pusat Laporan Buku Bank</p><p class="mt-1 text-sm leading-6 text-slate-600">Pilih rekening dan periode. Tab Pengeluaran Excel menghasilkan tabel dan file .xlsx dengan format serupa contoh laporan.</p></div>
+        <div class="inline-flex max-w-full flex-wrap rounded-xl border border-slate-200 bg-slate-50 p-1">${reportTab('expenseExcel','Pengeluaran Excel','fa-file-excel')}${reportTab('bankBook','Buku Bank','fa-book-open')}${reportTab('incomeExpense','Masuk & Keluar','fa-arrow-right-arrow-left')}${reportTab('forecastActual','Proyeksi vs Aktual','fa-scale-balanced')}</div>
+      </div>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-[1.35fr_1fr_1fr_auto_auto]">
+        <div><label class="label">Rekening Bank</label><select id="reportAccount" class="select">${reportAccountOptions(r.accountId)}</select></div>
+        <div><label class="label">Periode Mulai</label><input id="reportStart" type="date" class="input" value="${attr(r.startDate)}"></div>
+        <div><label class="label">Periode Akhir</label><input id="reportEnd" type="date" class="input" value="${attr(r.endDate)}"></div>
+        <button class="primary self-end" onclick="applyReportFilters()"><i class="fa-solid fa-filter"></i>Terapkan</button>
+        ${r.type==='expenseExcel'?'<button id="downloadExpenseButton" class="secondary self-end" onclick="downloadExpenseExcel()"><i class="fa-solid fa-file-excel"></i>Unduh Excel</button>':''}
+        <button class="secondary self-end" onclick="printReport()"><i class="fa-solid fa-print"></i>Cetak</button>
+      </div>
+    </section>
+    <div class="mt-6">${result}</div>`;
+
+  if(!r.loaded&&!r.loading){
+    window.setTimeout(loadReport,0);
+  }
+}
+
+async function loadReport(){
+  const r=ensureReportState();
+  if(r.loading||r.loaded||S.route!=='reports')return;
+  r.loading=true;r.error='';
+  if(S.route==='reports')renderReports();
+
+  try{
+    const data=await call('getReportData',S.token,{reportType:r.type,accountId:r.accountId,startDate:r.startDate,endDate:r.endDate});
+    r.data=object(data);r.loaded=true;
+  }catch(e){
+    r.error=message(e);r.data=null;r.loaded=false;
+  }finally{
+    r.loading=false;
+    if(S.route==='reports')renderReports();
+  }
+}
+
+function changeReportType(type){
+  const r=ensureReportState();
+  if(['expenseExcel','bankBook','incomeExpense','forecastActual'].indexOf(type)===-1)return;
+  r.type=type;r.data=null;r.loaded=false;r.loading=false;r.error='';
+  renderReports();
+}
+
+function applyReportFilters(){
+  const r=ensureReportState();
+  const start=$('reportStart')?$('reportStart').value:'';
+  const end=$('reportEnd')?$('reportEnd').value:'';
+  if(!start||!end){toast('Tanggal mulai dan akhir wajib diisi.','bad');return;}
+  if(start>end){toast('Tanggal akhir tidak boleh lebih awal dari tanggal mulai.','bad');return;}
+  r.accountId=$('reportAccount')?$('reportAccount').value:'';
+  r.startDate=start;r.endDate=end;r.data=null;r.loaded=false;r.loading=false;r.error='';
+  renderReports();
+}
+
+function retryReport(){
+  const r=ensureReportState();
+  r.data=null;r.loaded=false;r.loading=false;r.error='';
+  renderReports();
+}
+
+function printReport(){
+  if(S.route!=='reports')return;
+  window.print();
+}
+
+async function downloadExpenseExcel(){
+  const r=ensureReportState();
+  if(r.type!=='expenseExcel'){toast('Pilih tab Pengeluaran Excel terlebih dahulu.','bad');return;}
+
+  // Ambil nilai terbaru dari filter di layar supaya file Excel sama dengan tampilan yang sedang dipilih user.
+  const start=$('reportStart')?$('reportStart').value:r.startDate;
+  const end=$('reportEnd')?$('reportEnd').value:r.endDate;
+  const accountId=$('reportAccount')?$('reportAccount').value:r.accountId;
+  if(!start||!end){toast('Tanggal mulai dan akhir wajib diisi.','bad');return;}
+  if(start>end){toast('Tanggal akhir tidak boleh lebih awal dari tanggal mulai.','bad');return;}
+  r.startDate=start;r.endDate=end;r.accountId=accountId;
+
+  const button=$('downloadExpenseButton');
+  busy(button,true,'Membuat Excel...');
+  try{
+    const file=object(await call('downloadExpenseReportExcel',S.token,{reportType:'expenseExcel',accountId:r.accountId,startDate:r.startDate,endDate:r.endDate}));
+    if(!file.fileName||!file.base64)throw new Error('File Excel tidak diterima dari server. Pastikan Kode.gs sudah versi terbaru dan deploy ulang Web App.');
+    downloadBase64File(file);
+    toast(`File Excel berhasil dibuat (${number(file.rowCount)} transaksi).`,'ok');
+  }catch(e){
+    toast(message(e),'bad');
+  }finally{
+    busy(button,false);
+  }
+}
+
+function downloadBase64File(file){
+  const base64=String(file&&file.base64||'');
+  let binary;
+  try{binary=atob(base64);}catch(e){throw new Error('Format file Excel dari server tidak valid.');}
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const blob=new Blob([bytes],{type:String(file.mimeType||'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=String(file.fileName||'Laporan_Pengeluaran.xlsx');
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+
+function reportCaption(meta,title,subtitle){
+  const m=object(meta);
+  return `<section class="mb-5 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-panel"><div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><div><p class="text-base font-extrabold text-slate-900">${esc(title)}</p><p class="mt-1 text-xs leading-5 text-slate-500">${esc(subtitle)}</p></div><div class="rounded-xl bg-slate-50 px-3 py-2 text-right text-xs text-slate-600"><p class="font-bold text-navy-800">${esc(m.accountLabel||'Semua Rekening')}</p><p class="mt-1">${esc(m.startDate||'-')} s.d. ${esc(m.endDate||'-')}</p></div></div></section>`;
+}
+
+function reportMetric(label,value,icon,color,help=''){
+  return `<div class="metric-card rounded-2xl border border-slate-200 bg-white p-5 shadow-panel"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><p class="metric-label text-sm font-semibold text-slate-500">${esc(label)}</p><p class="money-value mt-2 font-extrabold text-slate-900">${value}</p>${help?`<p class="mt-2 text-xs leading-5 text-slate-500">${esc(help)}</p>`:''}</div><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl ${color} text-white"><i class="fa-solid ${icon}"></i></span></div></div>`;
+}
+
+function reportOutput(data,type){
+  if(type==='expenseExcel')return expenseExcelReportView(data);
+  if(type==='incomeExpense')return incomeExpenseReportView(data);
+  if(type==='forecastActual')return forecastActualReportView(data);
+  return bankBookReportView(data);
+}
+
+function bankBookReportView(data){
+  const d=object(data),rows=list(d.rows),balances=list(d.accountBalances);
+  return `${reportCaption(d.meta,'Laporan Buku Bank','Mutasi transaksi dan saldo berjalan untuk rekening serta periode terpilih.')}
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      ${reportMetric('Saldo Awal Periode',rupiah(d.openingBalance),'fa-wallet','bg-blue-600')}
+      ${reportMetric('Penerimaan',rupiah(d.totalIncome),'fa-arrow-trend-up','bg-emerald-600')}
+      ${reportMetric('Pengeluaran',rupiah(d.totalExpense),'fa-arrow-trend-down','bg-red-600')}
+      ${reportMetric('Saldo Akhir Periode',rupiah(d.closingBalance),'fa-flag-checkered','bg-violet-600')}
+    </section>
+    <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+      <div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Mutasi Buku Bank</p><p class="mt-1 text-xs text-slate-500">Saldo berjalan dihitung dari saldo sebelum periode dan urutan transaksi pada laporan.</p></div>
+      <div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Tanggal</th><th>Rekening</th><th>Keterangan</th><th>Kategori / Project</th><th>Referensi</th><th class="text-right">Masuk</th><th class="text-right">Keluar</th><th class="text-right">Saldo Berjalan</th></tr></thead><tbody>${rows.length?rows.map(x=>`<tr><td class="whitespace-nowrap font-medium">${esc(x.Date||'-')}</td><td class="max-w-[210px]"><p class="truncate font-semibold text-slate-800">${esc(x.AccountLabel||'-')}</p></td><td class="min-w-[190px]"><p class="font-bold text-slate-800">${esc(x.Description||'-')}</p></td><td><p>${esc(x.Category||'-')}</p>${x.Project?`<p class="mt-1 text-xs text-slate-500">${esc(x.Project)}</p>`:''}</td><td>${esc(x.ReferenceNo||'-')}</td><td class="text-right font-bold text-emerald-700">${plain(x.Credit)>0?rupiah(x.Credit):'-'}</td><td class="text-right font-bold text-red-700">${plain(x.Debit)>0?rupiah(x.Debit):'-'}</td><td class="text-right font-extrabold text-navy-800">${rupiah(x.RunningBalance)}</td></tr>`).join(''):empty(8,'Tidak ada transaksi pada periode yang dipilih.')}</tbody></table></div>
+    </section>
+    <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Ringkasan Saldo Rekening</p></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Rekening</th><th class="text-right">Saldo Awal Periode</th><th class="text-right">Saldo Akhir Periode</th></tr></thead><tbody>${balances.length?balances.map(x=>`<tr><td class="font-bold text-slate-800">${esc(x.AccountLabel||'-')}</td><td class="text-right">${rupiah(x.OpeningBalance)}</td><td class="text-right font-extrabold text-navy-800">${rupiah(x.ClosingBalance)}</td></tr>`).join(''):empty(3,'Tidak ada rekening untuk laporan.')}</tbody></table></div></section>`;
+}
+
+function expenseExcelReportView(data){
+  const d=object(data),rows=list(d.rows),meta=object(d.meta);
+  const title=d.title||`Laporan Pengeluaran periode tanggal ${meta.startDate||'-'} sampai dengan ${meta.endDate||'-'}`;
+  const totalExpense = d.totalExpense!==undefined ? d.totalExpense : rows.reduce((sum,x)=>sum+plain(x.Amount!==undefined?x.Amount:(x.Debit!==undefined?x.Debit:0)),0);
+  const transactionCount = d.transactionCount!==undefined ? d.transactionCount : rows.length;
+  return `<section class="excel-report overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-panel">
+    <div class="border-b border-slate-200 px-5 py-4 sm:px-6">
+      <p class="text-base font-extrabold text-slate-900">${esc(title)}</p>
+      <div class="mt-2 flex flex-col gap-1 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <span>${esc(meta.accountLabel||'Semua Rekening')} · ${number(transactionCount)} transaksi</span>
+        <span class="font-extrabold text-slate-700">Total Pengeluaran: ${rupiah(totalExpense)}</span>
+      </div>
+    </div>
+    <div class="soft-scroll overflow-x-auto">
+      <table>
+        <thead><tr><th class="w-14">No</th><th>Tanggal Transaksi</th><th>Jenis Transaksi</th><th>Nama Penerima</th><th>Judul / Deskripsi</th><th>Project</th><th>Nominal (Rp)</th><th>Keterangan</th></tr></thead>
+        <tbody>${rows.length?rows.map((x,i)=>{
+          const amount = x.Amount!==undefined ? x.Amount : (x.Debit!==undefined ? x.Debit : 0);
+          const date = x.TransactionDate || transactionDateLabel(x) || x.Date || '-';
+          const kind = x.TransactionKind || (String(x.Type||'').toUpperCase()==='KELUAR'?'Pengeluaran':'-');
+          const recipient = x.RecipientName || '-';
+          const title = x.Title || x.Category || x.Description || '-';
+          const project = x.Project || '-';
+          const desc = x.Description || x.Keterangan || '-';
+          return `<tr>
+            <td class="text-center font-semibold">${number(x.No || i+1)}</td>
+            <td class="whitespace-nowrap">${esc(date)}</td>
+            <td>${esc(kind)}</td>
+            <td class="font-semibold text-slate-800">${esc(recipient)}</td>
+            <td>${esc(title)}</td>
+            <td class="text-center">${esc(project)}</td>
+            <td class="whitespace-nowrap text-right font-extrabold text-slate-800">${number(amount)}</td>
+            <td class="min-w-[340px]">${esc(desc)}</td>
+          </tr>`;
+        }).join(''):empty(8,'Tidak ada transaksi pengeluaran pada periode yang dipilih.')}</tbody>
+      </table>
+    </div>
+  </section>`;
+}
+
+function incomeExpenseReportView(data){
+  const d=object(data),accounts=list(d.accountSummary),categories=list(d.categorySummary),rows=list(d.rows);
+  return `${reportCaption(d.meta,'Laporan Penerimaan & Pengeluaran','Rekap arus masuk dan keluar berdasarkan rekening, kategori, dan periode terpilih.')}
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      ${reportMetric('Total Penerimaan',rupiah(d.totalIncome),'fa-arrow-trend-up','bg-emerald-600')}
+      ${reportMetric('Total Pengeluaran',rupiah(d.totalExpense),'fa-arrow-trend-down','bg-red-600')}
+      ${reportMetric('Arus Kas Bersih',rupiah(d.netCashFlow),'fa-scale-balanced',plain(d.netCashFlow)>=0?'bg-blue-600':'bg-amber-600')}
+    </section>
+    <section class="mt-6 grid gap-6 xl:grid-cols-2">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Rekap per Rekening</p></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Rekening</th><th class="text-right">Masuk</th><th class="text-right">Keluar</th><th class="text-right">Net</th></tr></thead><tbody>${accounts.length?accounts.map(x=>`<tr><td class="font-bold text-slate-800">${esc(x.AccountLabel||'-')}</td><td class="text-right font-bold text-emerald-700">${rupiah(x.Income)}</td><td class="text-right font-bold text-red-700">${rupiah(x.Expense)}</td><td class="text-right font-extrabold ${plain(x.Net)>=0?'text-navy-800':'text-red-700'}">${rupiah(x.Net)}</td></tr>`).join(''):empty(4,'Tidak ada transaksi pada periode ini.')}</tbody></table></div></div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Rekap per Kategori</p></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Kategori</th><th>Jenis</th><th class="text-right">Nominal</th><th class="text-right">Transaksi</th></tr></thead><tbody>${categories.length?categories.map(x=>{const income=String(x.Type).toUpperCase()==='MASUK';return`<tr><td class="font-bold text-slate-800">${esc(x.Category||'-')}</td><td><span class="pill ${income?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${income?'MASUK':'KELUAR'}</span></td><td class="text-right font-extrabold ${income?'text-emerald-700':'text-red-700'}">${rupiah(income?x.Income:x.Expense)}</td><td class="text-right">${number(x.Count)}</td></tr>`}).join(''):empty(4,'Belum ada kategori yang tercatat pada periode ini.')}</tbody></table></div></div>
+    </section>
+    <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Detail Penerimaan & Pengeluaran</p></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Tanggal</th><th>Rekening</th><th>Jenis</th><th>Keterangan</th><th>Kategori / Project</th><th class="text-right">Nominal</th></tr></thead><tbody>${rows.length?rows.map(x=>{const inc=String(x.Type).toUpperCase()==='MASUK',amount=inc?x.Credit:x.Debit;return`<tr><td class="whitespace-nowrap font-medium">${esc(x.Date||'-')}</td><td class="max-w-[220px]"><p class="truncate">${esc(x.AccountLabel||'-')}</p></td><td><span class="pill ${inc?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${inc?'MASUK':'KELUAR'}</span></td><td><p class="font-bold text-slate-800">${esc(x.Description||'-')}</p>${x.ReferenceNo?`<p class="mt-1 text-xs text-slate-500">${esc(x.ReferenceNo)}</p>`:''}</td><td><p>${esc(x.Category||'-')}</p>${x.Project?`<p class="mt-1 text-xs text-slate-500">${esc(x.Project)}</p>`:''}</td><td class="text-right font-extrabold ${inc?'text-emerald-700':'text-red-700'}">${inc?'+':'-'} ${rupiah(amount)}</td></tr>`}).join(''):empty(6,'Tidak ada transaksi pada periode yang dipilih.')}</tbody></table></div></section>`;
+}
+
+function forecastActualReportView(data){
+  const d=object(data),rows=list(d.rows);
+  return `${reportCaption(d.meta,'Laporan Proyeksi Cash Flow vs Aktual','Bandingkan rencana arus kas yang berstatus Planned atau Confirmed dengan transaksi aktual pada periode yang sama.')}
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      ${reportMetric('Saldo Awal Periode',rupiah(d.openingBalance),'fa-wallet','bg-blue-600')}
+      ${reportMetric('Saldo Akhir Proyeksi',rupiah(d.forecastEndingBalance),'fa-chart-line','bg-violet-600',`${number(d.forecastCount)} rencana`)}
+      ${reportMetric('Saldo Akhir Aktual',rupiah(d.actualEndingBalance),'fa-receipt','bg-emerald-600',`${number(d.actualCount)} transaksi`)}
+      ${reportMetric('Selisih Aktual vs Proyeksi',rupiah(d.endingBalanceVariance),'fa-scale-balanced',plain(d.endingBalanceVariance)>=0?'bg-blue-600':'bg-red-600')}
+    </section>
+    <section class="mt-6 grid gap-6 xl:grid-cols-2">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Total Proyeksi</p><p class="mt-1 text-xs text-slate-500">Rencana cash flow aktif pada periode laporan.</p></div><div class="grid grid-cols-2 gap-px bg-slate-100"><div class="bg-white p-5"><p class="text-xs font-bold text-slate-500">Masuk</p><p class="money-value mt-2 font-extrabold text-emerald-700">${rupiah(d.forecastIncome)}</p></div><div class="bg-white p-5"><p class="text-xs font-bold text-slate-500">Keluar</p><p class="money-value mt-2 font-extrabold text-red-700">${rupiah(d.forecastExpense)}</p></div></div></div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Total Aktual</p><p class="mt-1 text-xs text-slate-500">Transaksi buku bank yang telah dicatat pada periode laporan.</p></div><div class="grid grid-cols-2 gap-px bg-slate-100"><div class="bg-white p-5"><p class="text-xs font-bold text-slate-500">Masuk</p><p class="money-value mt-2 font-extrabold text-emerald-700">${rupiah(d.actualIncome)}</p></div><div class="bg-white p-5"><p class="text-xs font-bold text-slate-500">Keluar</p><p class="money-value mt-2 font-extrabold text-red-700">${rupiah(d.actualExpense)}</p></div></div></div>
+    </section>
+    <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="border-b border-slate-100 px-5 py-4"><p class="font-extrabold text-slate-900">Perbandingan Harian</p><p class="mt-1 text-xs text-slate-500">Selisih net positif berarti aktual lebih baik dibanding proyeksi pada tanggal tersebut.</p></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Tanggal</th><th class="text-right">Proyeksi Masuk</th><th class="text-right">Proyeksi Keluar</th><th class="text-right">Aktual Masuk</th><th class="text-right">Aktual Keluar</th><th class="text-right">Selisih Net</th><th class="text-right">Saldo Proyeksi</th><th class="text-right">Saldo Aktual</th></tr></thead><tbody>${rows.length?rows.map(x=>`<tr><td class="whitespace-nowrap font-medium">${esc(x.Date||'-')}</td><td class="text-right text-emerald-700">${rupiah(x.ForecastIncome)}</td><td class="text-right text-red-700">${rupiah(x.ForecastExpense)}</td><td class="text-right font-bold text-emerald-700">${rupiah(x.ActualIncome)}</td><td class="text-right font-bold text-red-700">${rupiah(x.ActualExpense)}</td><td class="text-right font-extrabold ${plain(x.NetVariance)>=0?'text-emerald-700':'text-red-700'}">${plain(x.NetVariance)>=0?'+':''}${rupiah(x.NetVariance)}</td><td class="text-right">${rupiah(x.ForecastBalance)}</td><td class="text-right font-extrabold ${plain(x.ActualBalance)>=0?'text-navy-800':'text-red-700'}">${rupiah(x.ActualBalance)}</td></tr>`).join(''):empty(8,'Belum ada proyeksi atau transaksi aktual pada periode yang dipilih.')}</tbody></table></div></section>`;
+}
+
+
+/* ---------- COMPANY SETUP ---------- */
+function renderCompany(){
+  const c=object(S.data.company),preview=c.LogoUrl?`<img src="${esc(c.LogoUrl)}" class="h-24 w-24 rounded-2xl border border-slate-200 bg-white object-contain p-2" alt="Logo">`:`<div class="grid h-24 w-24 place-items-center rounded-2xl bg-navy-800 text-3xl text-white"><i class="fa-solid fa-building"></i></div>`;
+  $('content').innerHTML=`<section class="grid gap-6 xl:grid-cols-[.75fr_1.25fr]"><div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel"><p class="text-sm font-extrabold text-slate-900">Tampilan Identitas</p><p class="mt-1 text-xs leading-5 text-slate-500">Logo, nama, dan alamat ini tampil pada halaman login serta header aplikasi.</p><div class="mt-6 flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">${preview}<p class="mt-4 font-extrabold text-slate-900">${esc(c.CompanyName||'PT PSM')}</p><p class="mt-1 text-xs text-slate-500">${esc(c.Address||'Alamat belum diisi')}</p></div><div class="mt-5"><label class="label">Unggah Logo (PNG/JPG/WEBP/GIF, maks. 2 MB)</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="block w-full rounded-xl border border-slate-300 bg-white p-2 text-sm"><button id="uploadLogoButton" class="secondary mt-3 w-full"><i class="fa-solid fa-cloud-arrow-up"></i>Unggah Logo ke Google Drive</button><p class="mt-2 text-xs leading-5 text-slate-500">File akan disimpan di Google Drive pemilik script dan menggunakan URL thumbnail Google Drive.</p></div></div>
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel"><p class="text-sm font-extrabold text-slate-900">Setup Perusahaan</p><p class="mt-1 text-xs text-slate-500">Gunakan URL publik atau upload logo langsung dari aplikasi.</p><form id="companyForm" class="mt-6 space-y-5"><div><label class="label">Nama Perusahaan</label><input id="companyName" class="input" value="${attr(c.CompanyName||'')}" required></div><div><label class="label">Alamat / Keterangan Header</label><textarea id="companyAddress" class="textarea" placeholder="Contoh: Jl. Sudirman No. 10, Jakarta">${esc(c.Address||'')}</textarea></div><div><label class="label">URL Logo Publik</label><input id="companyLogoUrl" class="input" value="${attr(c.LogoUrl||'')}" placeholder="https://..."><p class="mt-2 text-xs leading-5 text-slate-500">Link Google Drive seperti <code>.../file/d/FILE_ID/view</code> otomatis diubah ke <code>https://drive.google.com/thumbnail?id=FILE_ID&amp;sz=w1000</code>.</p></div>${formErrorHtml()}<div class="flex justify-end"><button id="saveButton" class="primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>Simpan Profil Perusahaan</button></div></form></div></section>`;
+  $('companyForm').addEventListener('submit',async e=>{e.preventDefault();formError('');busy($('saveButton'),true,'Menyimpan...');try{await call('saveCompanyProfile',S.token,{companyName:$('companyName').value.trim(),address:$('companyAddress').value.trim(),logoUrl:$('companyLogoUrl').value.trim()});await reload('Profil perusahaan berhasil disimpan.');}catch(x){formError(message(x));}finally{busy($('saveButton'),false);}});
+  $('uploadLogoButton').addEventListener('click',uploadLogo);
+}
+async function uploadLogo(){
+  const input=$('logoFile'),file=input&&input.files?input.files[0]:null;
+  if(!file){toast('Pilih file logo terlebih dahulu.','bad');return;}
+  if(file.size>2*1024*1024){toast('Ukuran logo maksimal 2 MB.','bad');return;}
+  const button=$('uploadLogoButton');busy(button,true,'Mengunggah...');
+  try{const dataUrl=await fileDataUrl(file);await call('uploadCompanyLogo',S.token,{dataUrl:dataUrl,fileName:file.name});await reload('Logo perusahaan berhasil diunggah.');}catch(e){toast(message(e),'bad');}finally{busy(button,false);}
+}
+function fileDataUrl(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result||''));r.onerror=()=>reject(new Error('File logo tidak dapat dibaca.'));r.readAsDataURL(file);});}
+
+/* ---------- CATEGORY MASTER ---------- */
+function renderCategories(){
+  const rows=list(S.data.categories);
+  $('content').innerHTML=`<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-extrabold text-slate-900">Master Kategori Transaksi</p><p class="mt-1 text-xs text-slate-500">Kategori Masuk hanya tersedia untuk arus masuk, dan sebaliknya.</p></div><button class="primary" onclick="openCategory()"><i class="fa-solid fa-plus"></i>Tambah Kategori</button></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Nama Kategori</th><th>Jenis</th><th>Deskripsi</th><th>Status</th><th class="text-center">Aksi</th></tr></thead><tbody>${rows.length?rows.map(c=>`<tr><td class="font-bold text-slate-800">${esc(c.Name||'-')}</td><td><span class="pill ${String(c.Type).toUpperCase()==='MASUK'?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${esc(c.Type||'-')}</span></td><td>${esc(c.Description||'-')}</td><td>${activePill(c.Active)}</td><td class="text-center"><button class="quiet" onclick="openCategory('${attr(c.ID)}')"><i class="fa-solid fa-pen"></i></button><button class="danger ml-1" onclick="deleteCategory('${attr(c.ID)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join(''):empty(5,'Belum ada kategori.')}</tbody></table></div></section>`;
+}
+function openCategory(id=''){
+  const item=id?list(S.data.categories).find(x=>x.ID===id):null;
+  modal(item?'Ubah Kategori':'Tambah Kategori','Master Kategori',`<form id="categoryForm" class="grid gap-4 md:grid-cols-2"><input id="catId" type="hidden" value="${attr(item?.ID||'')}"><div><label class="label">Nama Kategori</label><input id="catName" class="input" value="${attr(item?.Name||'')}" required></div><div><label class="label">Jenis</label><select id="catType" class="select"><option value="MASUK" ${String(item?.Type)==='MASUK'?'selected':''}>Masuk</option><option value="KELUAR" ${String(item?.Type)==='KELUAR'?'selected':''}>Keluar</option></select></div><div class="md:col-span-2"><label class="label">Deskripsi</label><textarea id="catDesc" class="textarea" placeholder="Opsional">${esc(item?.Description||'')}</textarea></div><div><label class="label">Status</label><select id="catActive" class="select"><option value="YA" ${String(item?.Active||'YA').toUpperCase()==='YA'?'selected':''}>Aktif</option><option value="TIDAK" ${String(item?.Active).toUpperCase()==='TIDAK'?'selected':''}>Nonaktif</option></select></div><div></div>${formErrorHtml()}<div class="md:col-span-2 flex justify-end gap-2"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button id="saveButton" class="primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>Simpan Kategori</button></div></form>`);
+  $('categoryForm').addEventListener('submit',async e=>{e.preventDefault();formError('');busy($('saveButton'),true,'Menyimpan...');try{await call('saveCategory',S.token,{id:$('catId').value,name:$('catName').value.trim(),type:$('catType').value,description:$('catDesc').value.trim(),active:$('catActive').value});closeModal();await reload('Kategori berhasil disimpan.');}catch(x){formError(message(x));}finally{busy($('saveButton'),false);}});
+}
+
+/* ---------- PROJECT MASTER ---------- */
+function renderProjects(){
+  const rows=list(S.data.projects);
+  $('content').innerHTML=`<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-extrabold text-slate-900">Master Project</p><p class="mt-1 text-xs text-slate-500">Project tersedia pada transaksi dan proyeksi cash flow.</p></div><button class="primary" onclick="openProject()"><i class="fa-solid fa-plus"></i>Tambah Project</button></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Kode</th><th>Nama Project</th><th>Penanggung Jawab</th><th>Periode</th><th>Status</th><th class="text-center">Aksi</th></tr></thead><tbody>${rows.length?rows.map(p=>`<tr><td class="font-mono text-xs">${esc(p.Code||'-')}</td><td><p class="font-bold text-slate-800">${esc(p.Name||'-')}</p><p class="mt-1 text-xs text-slate-500">${activePill(p.Active)}</p></td><td>${esc(p.Manager||'-')}</td><td class="whitespace-nowrap text-xs">${esc(p.StartDate||'-')}<br>${esc(p.EndDate||'-')}</td><td>${projectPill(p.Status)}</td><td class="text-center"><button class="quiet" onclick="openProject('${attr(p.ID)}')"><i class="fa-solid fa-pen"></i></button><button class="danger ml-1" onclick="deleteProject('${attr(p.ID)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join(''):empty(6,'Belum ada project.')}</tbody></table></div></section>`;
+}
+function openProject(id=''){
+  const item=id?list(S.data.projects).find(x=>x.ID===id):null;
+  modal(item?'Ubah Project':'Tambah Project','Master Project',`<form id="projectForm" class="grid gap-4 md:grid-cols-2"><input id="prjId" type="hidden" value="${attr(item?.ID||'')}"><div><label class="label">Kode Project</label><input id="prjCode" class="input" value="${attr(item?.Code||'')}" placeholder="Contoh: PRJ-2026-001"></div><div><label class="label">Nama Project</label><input id="prjName" class="input" value="${attr(item?.Name||'')}" required></div><div><label class="label">Penanggung Jawab</label><input id="prjManager" class="input" value="${attr(item?.Manager||'')}" placeholder="Opsional"></div><div><label class="label">Status Project</label><select id="prjStatus" class="select"><option value="AKTIF" ${String(item?.Status||'AKTIF').toUpperCase()==='AKTIF'?'selected':''}>Aktif</option><option value="SELESAI" ${String(item?.Status).toUpperCase()==='SELESAI'?'selected':''}>Selesai</option><option value="DITUNDA" ${String(item?.Status).toUpperCase()==='DITUNDA'?'selected':''}>Ditunda</option></select></div><div><label class="label">Tanggal Mulai</label><input id="prjStart" type="date" class="input" value="${attr(item?.StartDate||'')}"></div><div><label class="label">Tanggal Selesai</label><input id="prjEnd" type="date" class="input" value="${attr(item?.EndDate||'')}"></div><div><label class="label">Ketersediaan</label><select id="prjActive" class="select"><option value="YA" ${String(item?.Active||'YA').toUpperCase()==='YA'?'selected':''}>Aktif / Dapat Dipilih</option><option value="TIDAK" ${String(item?.Active).toUpperCase()==='TIDAK'?'selected':''}>Nonaktif</option></select></div><div></div>${formErrorHtml()}<div class="md:col-span-2 flex justify-end gap-2"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button id="saveButton" class="primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>Simpan Project</button></div></form>`);
+  $('projectForm').addEventListener('submit',async e=>{e.preventDefault();formError('');busy($('saveButton'),true,'Menyimpan...');try{await call('saveProject',S.token,{id:$('prjId').value,code:$('prjCode').value.trim(),name:$('prjName').value.trim(),manager:$('prjManager').value.trim(),startDate:$('prjStart').value,endDate:$('prjEnd').value,status:$('prjStatus').value,active:$('prjActive').value});closeModal();await reload('Project berhasil disimpan.');}catch(x){formError(message(x));}finally{busy($('saveButton'),false);}});
+}
+
+/* ---------- ACCOUNT MASTER ---------- */
+function renderAccounts(){
+  const rows=list(S.data.accounts);
+  $('content').innerHTML=`<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-extrabold text-slate-900">Rekening Bank</p><p class="mt-1 text-xs text-slate-500">Rekening yang digunakan untuk transaksi aktual dan proyeksi.</p></div><button class="primary" onclick="openAccount()"><i class="fa-solid fa-plus"></i>Tambah Rekening</button></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Bank</th><th>Nama Rekening</th><th>Nomor Rekening</th><th>Saldo Awal</th><th>Status</th><th class="text-center">Aksi</th></tr></thead><tbody>${rows.length?rows.map(a=>`<tr><td class="font-bold text-slate-800">${esc(a.BankName||'-')}</td><td>${esc(a.AccountName||'-')}</td><td class="font-mono text-xs">${esc(a.AccountNumber||'-')}</td><td class="font-bold text-navy-800">${rupiah(a.OpeningBalance)}</td><td>${activePill(a.Active)}</td><td class="text-center"><button class="quiet" onclick="openAccount('${attr(a.ID)}')"><i class="fa-solid fa-pen"></i></button><button class="danger ml-1" onclick="deleteAccount('${attr(a.ID)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join(''):empty(6,'Belum ada rekening bank.')}</tbody></table></div></section>`;
+}
+function openAccount(id=''){
+  const item=id?list(S.data.accounts).find(x=>x.ID===id):null;
+  modal(item?'Ubah Rekening':'Tambah Rekening','Master Rekening',`<form id="accountForm" class="grid gap-4 md:grid-cols-2"><input id="accId" type="hidden" value="${attr(item?.ID||'')}"><div><label class="label">Nama Bank</label><input id="accBank" class="input" value="${attr(item?.BankName||'')}" required></div><div><label class="label">Nama Rekening</label><input id="accName" class="input" value="${attr(item?.AccountName||'')}" required></div><div><label class="label">Nomor Rekening</label><input id="accNumber" class="input" value="${attr(item?.AccountNumber||'')}" required></div><div><label class="label">Saldo Awal (Rp)</label><input id="accOpening" type="number" step="0.01" class="input" value="${attr(item?plain(item.OpeningBalance):0)}" required></div><div><label class="label">Status</label><select id="accActive" class="select"><option value="YA" ${String(item?.Active||'YA').toUpperCase()==='YA'?'selected':''}>Aktif</option><option value="TIDAK" ${String(item?.Active).toUpperCase()==='TIDAK'?'selected':''}>Nonaktif</option></select></div><div></div>${formErrorHtml()}<div class="md:col-span-2 flex justify-end gap-2"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button id="saveButton" class="primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>Simpan Rekening</button></div></form>`);
+  $('accountForm').addEventListener('submit',async e=>{e.preventDefault();formError('');busy($('saveButton'),true,'Menyimpan...');try{await call('saveBankAccount',S.token,{id:$('accId').value,bankName:$('accBank').value.trim(),accountName:$('accName').value.trim(),accountNumber:$('accNumber').value.trim(),openingBalance:$('accOpening').value,active:$('accActive').value});closeModal();await reload('Rekening bank berhasil disimpan.');}catch(x){formError(message(x));}finally{busy($('saveButton'),false);}});
+}
+
+/* ---------- USER ---------- */
+function renderUsers(){
+  const rows=list(S.data.users);
+  $('content').innerHTML=`<section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"><div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-extrabold text-slate-900">User & Hak Akses</p><p class="mt-1 text-xs text-slate-500">Password hanya dapat dibuat atau diubah, tidak akan ditampilkan kembali.</p></div><button class="primary" onclick="openUser()"><i class="fa-solid fa-user-plus"></i>Tambah User</button></div><div class="soft-scroll overflow-x-auto"><table><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th><th class="text-center">Aksi</th></tr></thead><tbody>${rows.length?rows.map(u=>`<tr><td class="font-bold text-slate-800">${esc(u.Name||'-')}</td><td>${esc(u.Email||'-')}</td><td><span class="pill ${String(u.Role).toUpperCase()==='ADMIN'?'bg-blue-100 text-blue-800':'bg-slate-100 text-slate-700'}">${esc(String(u.Role||'USER').toUpperCase())}</span></td><td>${activePill(u.Active)}</td><td class="text-center"><button class="quiet" onclick="openUser('${attr(u.ID)}')"><i class="fa-solid fa-pen"></i></button><button class="danger ml-1" onclick="deleteUser('${attr(u.ID)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join(''):empty(5,'Belum ada user.')}</tbody></table></div></section>`;
+}
+function openUser(id=''){
+  const item=id?list(S.data.users).find(x=>x.ID===id):null;
+  modal(item?'Ubah User':'Tambah User','User & Hak Akses',`<form id="userForm" class="grid gap-4 md:grid-cols-2"><input id="userId" type="hidden" value="${attr(item?.ID||'')}"><div><label class="label">Nama Lengkap</label><input id="userName" class="input" value="${attr(item?.Name||'')}" required></div><div><label class="label">Email</label><input id="userEmail" type="email" class="input" value="${attr(item?.Email||'')}" required></div><div><label class="label">Peran</label><select id="userRole" class="select"><option value="USER" ${String(item?.Role||'USER').toUpperCase()==='USER'?'selected':''}>User</option><option value="ADMIN" ${String(item?.Role).toUpperCase()==='ADMIN'?'selected':''}>Administrator</option></select></div><div><label class="label">Status</label><select id="userActive" class="select"><option value="YA" ${String(item?.Active||'YA').toUpperCase()==='YA'?'selected':''}>Aktif</option><option value="TIDAK" ${String(item?.Active).toUpperCase()==='TIDAK'?'selected':''}>Nonaktif</option></select></div><div><label class="label">Password ${item?'<span class="font-medium text-slate-400">(kosongkan bila tidak diubah)</span>':''}</label><input id="userPass" type="password" class="input" placeholder="${item?'Password baru opsional':'Minimal 8 karakter'}" ${item?'':'required'}></div><div><label class="label">Konfirmasi Password</label><input id="userConfirm" type="password" class="input" placeholder="Ulangi password" ${item?'':'required'}></div><div class="md:col-span-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-800"><i class="fa-solid fa-lock mr-1"></i>Password disimpan sebagai hash dan tidak dapat ditampilkan kembali.</div>${formErrorHtml()}<div class="md:col-span-2 flex justify-end gap-2"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button id="saveButton" class="primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>Simpan User</button></div></form>`);
+  $('userForm').addEventListener('submit',async e=>{e.preventDefault();formError('');busy($('saveButton'),true,'Menyimpan...');try{await call('saveUser',S.token,{id:$('userId').value,name:$('userName').value.trim(),email:$('userEmail').value.trim(),role:$('userRole').value,active:$('userActive').value,password:$('userPass').value,confirmPassword:$('userConfirm').value});closeModal();await reload('User berhasil disimpan.');}catch(x){formError(message(x));}finally{busy($('saveButton'),false);}});
+}
+
+/* ---------- COMMON UI ---------- */
+function accountOptions(selected=''){return `<option value="">Pilih rekening</option>`+list(S.data.accounts).filter(a=>String(a.Active).toUpperCase()==='YA'||a.ID===selected).map(a=>`<option value="${attr(a.ID)}" ${a.ID===selected?'selected':''}>${esc(a.BankName)} — ${esc(a.AccountName)} (${esc(a.AccountNumber)})</option>`).join('');}
+function categoryOptions(type,selected=''){const kind=String(type||'').toUpperCase();return `<option value="">Tanpa kategori</option>`+list(S.data.categories).filter(c=>(String(c.Active).toUpperCase()==='YA'||c.ID===selected)&&String(c.Type).toUpperCase()===kind).map(c=>`<option value="${attr(c.ID)}" ${c.ID===selected?'selected':''}>${esc(c.Name)}</option>`).join('');}
+function projectOptions(selected=''){return `<option value="">Tanpa project</option>`+list(S.data.projects).filter(p=>String(p.Active).toUpperCase()==='YA'||p.ID===selected).map(p=>`<option value="${attr(p.ID)}" ${p.ID===selected?'selected':''}>${esc(p.Code?`[${p.Code}] `:'')}${esc(p.Name)}</option>`).join('');}
+function accountMap(){const map={};list(S.data.accounts).forEach(a=>map[a.ID]=[a.BankName,a.AccountName,a.AccountNumber].filter(Boolean).join(' — '));return map;}
+function activePill(value){return String(value||'').toUpperCase()==='YA'?'<span class="pill bg-emerald-100 text-emerald-700">AKTIF</span>':'<span class="pill bg-red-100 text-red-700">NONAKTIF</span>';}
+function projectPill(value){const v=String(value||'AKTIF').toUpperCase();return v==='SELESAI'?'<span class="pill bg-slate-100 text-slate-700">SELESAI</span>':v==='DITUNDA'?'<span class="pill bg-amber-100 text-amber-700">DITUNDA</span>':'<span class="pill bg-blue-100 text-blue-800">AKTIF</span>';}
+function statusPill(value){const v=String(value||'PLANNED').toUpperCase();return v==='CONFIRMED'?'<span class="pill bg-emerald-100 text-emerald-700">CONFIRMED</span>':v==='CANCELLED'?'<span class="pill bg-slate-100 text-slate-600">CANCELLED</span>':'<span class="pill bg-blue-100 text-blue-800">PLANNED</span>';}
+function formErrorHtml(){return '<div id="formError" class="hide md:col-span-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"></div>';}
+function modal(title,sub,html){$('modalTitle').textContent=title;$('modalSub').textContent=sub;$('modalBody').innerHTML=html;$('modal').classList.remove('hide');document.body.style.overflow='hidden';}
+function closeModal(){$('modal').classList.add('hide');$('modalBody').innerHTML='';document.body.style.overflow='';}
+function formError(text){const box=$('formError');if(!box)return;box.textContent=text||'';box.classList.toggle('hide',!text);}
+async function reload(text){await loadApp();if(text)toast(text,'ok');}
+function busy(button,on,label){if(!button)return;if(on){button.dataset.original=button.innerHTML;button.disabled=true;button.classList.add('opacity-70','cursor-not-allowed');button.innerHTML=`<i class="fa-solid fa-spinner fa-spin"></i><span>${esc(label)}</span>`;}else{button.disabled=false;button.classList.remove('opacity-70','cursor-not-allowed');button.innerHTML=button.dataset.original||button.innerHTML;}}
+function loginError(text){$('loginError').textContent=text||'';$('loginError').classList.toggle('hide',!text);}
+function toast(text,type){const box=$('toast');box.textContent=text;box.className=`fixed bottom-5 right-5 z-[80] max-w-sm rounded-xl px-4 py-3 text-sm font-bold text-white shadow-xl ${type==='ok'?'bg-emerald-600':'bg-red-600'}`;box.classList.remove('hide');clearTimeout(toast.timer);toast.timer=setTimeout(()=>box.classList.add('hide'),4200);}
+function toggleMenu(){$('sidebar').classList.toggle('open');$('shade').classList.toggle('open');}function closeMenu(){$('sidebar').classList.remove('open');$('shade').classList.remove('open');}
+function empty(colspan,text){return`<tr><td colspan="${colspan}" class="px-5 py-12 text-center text-sm text-slate-500">${esc(text)}</td></tr>`;}
+function plain(v){if(typeof v==='number')return v;let s=String(v??'').trim().replace(/\s/g,'');if(!s)return 0;if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');const n=Number(s.replace(/[^\d.-]/g,''));return isFinite(n)?n:0;}
+function rupiah(v){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(plain(v));}
+function number(v){return new Intl.NumberFormat('id-ID').format(plain(v));}
+function today(){const d=new Date(),offset=d.getTimezoneOffset();return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);}
+function currentDateTimeLocal(){const d=new Date(),offset=d.getTimezoneOffset();return new Date(d.getTime()-offset*60000).toISOString().slice(0,16);}
+function transactionDateTimeLocal(item){
+  const row=object(item),raw=String(row.TransactionDateTime||'').trim().replace(' ','T');
+  if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(raw))return raw.slice(0,16);
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(String(row.Date||''))?String(row.Date):today();
+  const created=String(row.CreatedAt||'').match(/(?:^|\s)(\d{2}:\d{2})(?::\d{2})?$/);
+  return `${date}T${created?created[1]:currentDateTimeLocal().slice(11,16)}`;
+}
+function transactionDateLabel(item){
+  const row=object(item),raw=String(row.TransactionDateTime||'').trim().replace('T',' ');
+  const m=raw.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+  if(m)return `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}`;
+  return String(row.Date||'-');
+}
+function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
+function attr(v){return esc(v).replace(/`/g,'&#096;');}
+function message(e){return String(e&&e.message?e.message:e||'Terjadi kesalahan.').replace(/^Exception:\s*/i,'');}
+
+/* ---------- DELETE ACTIONS ---------- */
+async function deleteTransaction(id){if(!confirm('Hapus transaksi ini?'))return;try{await call('deleteTransaction',S.token,id);await reload('Transaksi berhasil dihapus.');}catch(e){toast(message(e),'bad');}}
+async function deleteForecast(id){if(!confirm('Hapus proyeksi ini?'))return;try{await call('deleteForecast',S.token,id);await reload('Proyeksi berhasil dihapus.');if(S.route==='forecast')await changeHorizon(S.horizon,true);}catch(e){toast(message(e),'bad');}}
+async function deleteCategory(id){if(!confirm('Hapus kategori ini?'))return;try{await call('deleteCategory',S.token,id);await reload('Kategori berhasil dihapus.');}catch(e){toast(message(e),'bad');}}
+async function deleteProject(id){if(!confirm('Hapus project ini?'))return;try{await call('deleteProject',S.token,id);await reload('Project berhasil dihapus.');}catch(e){toast(message(e),'bad');}}
+async function deleteAccount(id){if(!confirm('Hapus rekening ini?'))return;try{await call('deleteBankAccount',S.token,id);await reload('Rekening bank berhasil dihapus.');}catch(e){toast(message(e),'bad');}}
+async function deleteUser(id){if(!confirm('Hapus user ini?'))return;try{await call('deleteUser',S.token,id);await reload('User berhasil dihapus.');}catch(e){toast(message(e),'bad');}}
+// Guard terakhir: error Javascript tidak lagi menghasilkan layar putih kosong.
+window.addEventListener('error',function(event){
+  try{
+    if(S&&S.token){
+      showApp();
+      renderFatal(event&&event.error&&event.error.message?event.error.message:(event&&event.message?'JavaScript error: '+event.message:'JavaScript error.'));
+    }
+  }catch(ignore){}
+});
+window.addEventListener('unhandledrejection',function(event){
+  try{
+    if(S&&S.token){
+      const reason=event&&event.reason;
+      showApp();
+      renderFatal(message(reason));
+    }
+  }catch(ignore){}
+});
+
+</script>
+</body>
+</html>
